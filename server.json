@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.reAPIAI/reapi-mcp",
+  "title": "reAPI",
+  "description": "Remote MCP server for 134+ AI image, video, audio, and text models on api.reapi.ai.",
+  "repository": {
+    "url": "https://github.com/reAPIAI/reAPI-skills",
+    "source": "github"
+  },
+  "websiteUrl": "https://reapi.ai/docs/api/mcp",
+  "version": "2.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.reapi.ai/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer token with your reAPI API key from https://reapi.ai/settings/apikeys (format: Bearer rk_live_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
