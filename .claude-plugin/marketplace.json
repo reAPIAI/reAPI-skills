@@ -5,15 +5,15 @@
     "email": "support@reapi.ai"
   },
   "metadata": {
-    "description": "120 open-source Agent Skills for Claude Code, Cursor, Codex, Gemini CLI, and Antigravity powered by https://api.reapi.ai across LLM, creative video, image, audio, playable web, decks, engineering, and SEO workflows.",
-    "version": "2.2.0"
+    "description": "126 open-source MIT Agent Skills for api.reapi.ai — including GPT-6.3 Astra 3D/WebGL & Video, Claude Opus 5.6 & Sonnet 5.6 motion workflows, creative showcases, and 134+ live models.",
+    "version": "2.3.0"
   },
   "plugins": [
     {
       "name": "reapi-skills",
       "description": "120 production & creative showcase Agent Skills covering api.reapi.ai (134+ live LLM, video, image, music, TTS, ASR models) plus stop-motion films, 2D games, narrated decks, frontend, SQL, and SEO/GEO workflows.",
       "source": "./",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "author": {
         "name": "reAPI Team",
         "email": "support@reapi.ai"
@@ -40,6 +40,12 @@
       "strict": false,
       "skills": [
         "./skills/reapi",
+        "./skills/gpt-6-3-webgl-3d-scenes",
+        "./skills/gpt-6-3-3d-product-stage",
+        "./skills/gpt-6-3-video-motion-director",
+        "./skills/opus-5-6-kinetic-video",
+        "./skills/sonnet-5-6-ui-motion-reel",
+        "./skills/opus-5-6-interactive-explainer",
         "./skills/reapi-claude-router",
         "./skills/reapi-llm-arena",
         "./skills/reapi-prompt-cost-audit",
