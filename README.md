@@ -2,10 +2,10 @@
 
 English | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-**Open-source MIT Agent Skills for [`https://api.reapi.ai`](https://reapi.ai)** — built for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, and MCP-compatible agents. Features **GPT-6.3 Astra interactive 3D/WebGL & video workflows**, **Claude Opus 5.6 & Sonnet 5.6 motion explainers**, creative video/game/deck showcases, and production LLM, image, audio, frontend, SQL, and SEO/GEO skills — all powered by one `REAPI_API_KEY` at **25%–65% below official vendor list prices**.
+**Open-source MIT Agent Skills for [`https://api.reapi.ai`](https://reapi.ai)** — built for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, and MCP-compatible agents. Features **GPT-6.3 Astra 3D/WebGL, 3D Globes, Glass Shaders & Video workflows**, **Claude Opus 5.6 & Sonnet 5.6 motion & chart explainers**, creative showcases, and production LLM, image, audio, frontend, SQL, and SEO/GEO skills — all powered by one `REAPI_API_KEY` at **25%–65% below official vendor list prices**.
 
 - **Interactive Skills Directory & Live Demos**: [reapi.ai/skills](https://reapi.ai/skills) ([Markdown](https://reapi.ai/skills.md))
-- **Frontier AI Video, 3D & Prompt Gallery**: [reapi.ai/skills/gallery](https://reapi.ai/skills/gallery)
+- **Frontier AI Video, 3D & Prompt Gallery**: [reapi.ai/skills/gallery](https://reapi.ai/skills/gallery) ([Markdown](https://reapi.ai/skills/gallery.md))
 - **One-line Agent Setup**: [reapi.ai/SKILL.md](https://reapi.ai/SKILL.md)
 - **Live Model Price Comparison**: [reapi.ai/model-prices](https://reapi.ai/model-prices) ([Markdown](https://reapi.ai/model-prices.md))
 - **Gateway**: `https://api.reapi.ai` · **Official MCP Server**: `https://api.reapi.ai/api/mcp`
@@ -15,23 +15,12 @@ English | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한
 ## Quick Install
 
 ```bash
-# Install all skills (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
 npx skills add reAPIAI/reAPI-skills
-
-# Or install a single skill
-npx skills add reAPIAI/reAPI-skills --skill gpt-6-3-webgl-3d-scenes
-```
-
-### Claude Code Plugin Marketplace
-
-```bash
-/plugin marketplace add https://github.com/reAPIAI/reAPI-skills.git
-/plugin install reapi-skills
 ```
 
 ---
 
-## Full Catalog (126 Skills)
+## Full Catalog (129 Skills)
 
 ### Core Gateway & MCP (4)
 
@@ -62,12 +51,13 @@ npx skills add reAPIAI/reAPI-skills --skill gpt-6-3-webgl-3d-scenes
 | [`mcp-server-builder`](./skills/mcp-server-builder/SKILL.md) | Design, build, validate, and publish production Streamable HTTP or stdio MCP servers with clean JSON Schemas, auth headers, and Official MCP Registry server.json. | `Streamable HTTP / stdio` |
 | [`multi-agent-orchestration`](./skills/multi-agent-orchestration/SKILL.md) | Split complex engineering, audit, or research tasks into isolated parallel subagent slices with explicit ownership, contracts, and merge verification. | `POST /v1/messages` |
 
-### Video & Motion AI (23)
+### Video & Motion AI (24)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
 | [`gpt-6-3-video-motion-director`](./skills/gpt-6-3-video-motion-director/SKILL.md) | Direct deterministic 60fps motion-graphics films and hybrid AI video pipelines combining GPT-6.3 Astra code choreography, Seedance 2.6 photoreal B-roll, and Suno V6.1 music on api.reapi.ai. | `POST /v1/videos/generations` |
 | [`opus-5-6-kinetic-video`](./skills/opus-5-6-kinetic-video/SKILL.md) | Create viral Vox x Apple editorial-light explainer videos and copyable motion prompts with Claude Opus 5.6 at 60% below Anthropic list rates via native POST /v1/messages on api.reapi.ai. | `POST /v1/messages` |
+| [`opus-5-6-chart-story-video`](./skills/opus-5-6-chart-story-video/SKILL.md) | Turn pricing tables, benchmarks, or quarterly metrics into Vox-style animated data-chart story videos with racing bars, savings curves, value matrices, and synced captions via Claude Opus 5.6 (-60% off list). | `POST /v1/messages` |
 | [`reapi-video-gen`](./skills/reapi-video-gen/SKILL.md) | Text-to-video, image-to-video, and motion-transfer workflow choosing between Seedance 2.6, Kling 4.5 Preview, Veo 3.1, and Kling Motion Control with live spend checks. | `POST /v1/videos/generations` |
 | [`reapi-product-spin-video`](./skills/reapi-product-spin-video/SKILL.md) | Two-stage e-commerce pipeline: turn one product photo into a clean studio packshot and a smooth 360-degree turntable showcase clip. | `POST /v1/videos/generations` |
 | [`reapi-video-upscaler`](./skills/reapi-video-upscaler/SKILL.md) | Upscale 480p/720p/1080p clips to crisp HD or 4K with Topaz Video Upscaler or Enhance Video 1.0, including duration cost confirmation and safe polling. | `POST /v1/videos/generations` |
@@ -125,13 +115,15 @@ npx skills add reAPIAI/reAPI-skills --skill gpt-6-3-webgl-3d-scenes
 | [`multilingual-dubbing-prep`](./skills/multilingual-dubbing-prep/SKILL.md) | Transcribe source narration (`asr-1.0`), adapt scripts to match exact slot durations in target languages (`claude-sonnet-5-6`), and synthesize localized TTS (`speech-2.8-hd`) on api.reapi.ai. | `POST /v1/audio/generations` |
 | [`voice-cleanup-pipeline`](./skills/voice-cleanup-pipeline/SKILL.md) | Separate vocals (`audio-stem-separator`), clean noisy dialogue (`audio-voice-clean`), split drums/bass/vocals (`audio-multistem`), or extract backing music via api.reapi.ai. | `POST /v1/audio/generations` |
 
-### Frontend, Motion & UI Engineering (22)
+### Frontend, Motion & UI Engineering (24)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
 | [`gpt-6-3-webgl-3d-scenes`](./skills/gpt-6-3-webgl-3d-scenes/SKILL.md) | Use GPT-6.3 Astra on api.reapi.ai to generate interactive 3D procedural meshes, Phong/Fresnel lighting, orbit cameras, and WebGL/Canvas product stages with zero heavy CDN dependencies. | `POST /v1/chat/completions` |
 | [`gpt-6-3-3d-product-stage`](./skills/gpt-6-3-3d-product-stage/SKILL.md) | Generate interactive 3D product configurators with exploded-view CAD assembly sliders, camera pitch controls, and live enclosure finish switching using GPT-6.3 Astra on api.reapi.ai. | `POST /v1/chat/completions` |
 | [`sonnet-5-6-ui-motion-reel`](./skills/sonnet-5-6-ui-motion-reel/SKILL.md) | Generate fast, high-conversion SaaS product UI reveal animations, cursor choreography, and live streaming demo stages with Claude Sonnet 5.6 ($0.80/$4.00 per 1M, -60% off list) on api.reapi.ai. | `POST /v1/messages` |
+| [`gpt-6-3-3d-globe-arcs`](./skills/gpt-6-3-3d-globe-arcs/SKILL.md) | Build a 60fps interactive 3D dotted globe with animated great-circle geodesic network arcs, drag-to-orbit rotation, 3 editorial themes, and 1-click PNG / Embed export using GPT-6.3 Astra on api.reapi.ai. | `POST /v1/chat/completions` |
+| [`gpt-6-3-shader-glass-bg`](./skills/gpt-6-3-shader-glass-bg/SKILL.md) | Generate tactile frosted-glass fluid caustic hero backgrounds with live speed controls, 4 editorial palettes, 1-click CSS gradient copy, and high-res PNG export via GPT-6.3 Astra on api.reapi.ai. | `POST /v1/chat/completions` |
 | [`tailwind-design-system`](./skills/tailwind-design-system/SKILL.md) | Structure semantic CSS custom properties, typography scales, surface elevation, and Tailwind v4 `@theme` tokens with consistent light/dark parity. | `Local Frontend` |
 | [`design-engineering-polish`](./skills/design-engineering-polish/SKILL.md) | Audit spacing rhythm, optical alignment, focus rings, hover states, and visual density to eliminate generic AI-template aesthetics. | `Local Frontend` |
 | [`accessibility-wcag-audit`](./skills/accessibility-wcag-audit/SKILL.md) | Audit interactive web pages for keyboard navigation, semantic landmarks, ARIA roles, contrast ratios, reduced motion, and screen-reader labels. | `Local Frontend` |
