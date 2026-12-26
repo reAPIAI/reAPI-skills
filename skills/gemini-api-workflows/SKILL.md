@@ -26,7 +26,7 @@ Building multimodal, long-context, or high-throughput Gemini integrations routed
 
 1. Check live Gemini family pricing on `https://reapi.ai/model-prices.md` and inspect `https://reapi.ai/models/gemini-helium/llms.txt`.
 2. Select the right tier: `gemini-helium` or `gemini-4-hydrogen` ($0.75/$3.75 per 1M, -50%) for balanced workloads; `gemini-4-neon` or `gemini-4-carbon` for complex reasoning.
-3. Use `POST https://api.reapi.ai/v1/chat/completions` with the OpenAI SDK (`base_url='https://api.reapi.ai/v1'`) or native `POST https://api.reapi.ai/v1/models/{model}:generateContent`.
+3. Use `POST https://api.reapi.ai/v1/chat/completions` with the OpenAI SDK (`base_url='https://api.reapi.ai/v1'`) or native `POST https://api.reapi.ai/v1beta/models/{model}:generateContent`.
 4. Set explicit `max_tokens`, timeouts, and structured JSON output schemas where downstream parsers consume the response.
 
 ## Reference Pattern
