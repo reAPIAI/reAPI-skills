@@ -5,33 +5,53 @@
     "email": "support@reapi.ai"
   },
   "metadata": {
-    "description": "Agent skill for calling the public reAPI service at https://reapi.ai to submit asynchronous image and video generation tasks and poll generated media URLs.",
-    "version": "1.0.0"
+    "description": "15 open-source Agent Skills for https://api.reapi.ai — call 134+ live LLM (Claude 5.6, GPT-6.x, Gemini, DeepSeek), image, video, audio/music, and transcription models with one REAPI_API_KEY.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "reapi-skills",
-      "description": "Call reAPI public APIs for AI image and video generation. Requires REAPI_API_KEY or REAPI_KEY from https://reapi.ai Dashboard -> API Keys.",
+      "description": "15 production Agent Skills for Claude Code, Cursor, Codex, Gemini CLI, and Antigravity powered by https://api.reapi.ai (LLM routing, benchmarks, image/video generation, Topaz upscaling, video matting, Suno V6.1 music, TTS, ASR, and stem separation).",
       "source": "./",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": {
         "name": "reAPI Team",
         "email": "support@reapi.ai"
       },
-      "homepage": "https://reapi.ai",
+      "homepage": "https://reapi.ai/skills",
       "license": "MIT",
       "keywords": [
         "reapi",
-        "api",
+        "agent-skills",
+        "claude-code",
+        "cursor",
+        "codex",
+        "llm-gateway",
+        "claude-api",
         "image-generation",
         "video-generation",
-        "media-generation",
-        "ai-api"
+        "suno-api",
+        "audio-generation",
+        "mcp"
       ],
       "category": "ai-generation",
       "strict": false,
       "skills": [
-        "./skills/reapi"
+        "./skills/reapi",
+        "./skills/reapi-claude-router",
+        "./skills/reapi-llm-arena",
+        "./skills/reapi-prompt-cost-audit",
+        "./skills/reapi-video-gen",
+        "./skills/reapi-product-spin-video",
+        "./skills/reapi-video-upscaler",
+        "./skills/reapi-video-bg-remover",
+        "./skills/reapi-image-gen",
+        "./skills/reapi-web-assets",
+        "./skills/reapi-ecommerce-packshot",
+        "./skills/reapi-photo-restore",
+        "./skills/reapi-suno-music",
+        "./skills/reapi-voiceover-tts",
+        "./skills/reapi-audio-stems-asr"
       ]
     }
   ]

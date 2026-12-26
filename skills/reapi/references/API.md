@@ -1,127 +1,95 @@
-# reAPI Public API
+# reAPI Public API Reference
 
-Base URL:
+Gateway Base URL:
 
 ```text
-https://reapi.ai
+https://api.reapi.ai
 ```
 
-Authentication:
+Machine-readable discovery & live pricing (no auth required):
+
+- Root index: `https://reapi.ai/llms.txt`
+- Live price comparison table (134+ models): `https://reapi.ai/model-prices.md`
+- Per-model live schema & pricing: `https://reapi.ai/models/<slug>/llms.txt`
+- OpenAPI specification: `https://api.reapi.ai/openapi.json`
+- Streamable HTTP MCP server: `https://api.reapi.ai/api/mcp`
+
+## Authentication
+
+Create an API key at `https://reapi.ai/settings/apikeys` and export `REAPI_API_KEY`.
+
+- **OpenAI-compatible & Async Media Endpoints**: `Authorization: Bearer <REAPI_API_KEY>`
+- **Native Anthropic Messages Endpoint**: `x-api-key: <REAPI_API_KEY>` + `anthropic-version: 2023-06-01`
+
+Never commit or print API keys.
+
+## Synchronous LLM Endpoints (No Polling)
+
+### 1. Native Anthropic Messages (Claude 5.6 / 5.5 / Fable)
 
 ```http
-Authorization: Bearer <reapi-api-key>
-```
-
-Get an API key from `https://reapi.ai`:
-
-1. Sign in or create an account.
-2. Open Dashboard -> API Keys.
-3. Create a new key.
-4. Store it in `REAPI_API_KEY` or `REAPI_KEY`.
-
-Do not commit or print keys.
-
-## Submit Image Task
-
-```http
-POST /api/v1/images/generations
+POST https://api.reapi.ai/v1/messages
+x-api-key: <REAPI_API_KEY>
+anthropic-version: 2023-06-01
 Content-Type: application/json
 ```
 
-Example:
-
 ```json
 {
-  "model": "gpt-image-2",
-  "prompt": "a cute red panda eating bamboo, photorealistic",
-  "size": "1:1"
+  "model": "claude-opus-5-6",
+  "max_tokens": 1024,
+  "messages": [
+    { "role": "user", "content": "Explain prompt caching break-even math." }
+  ]
 }
 ```
 
-## Submit Video Task
+### 2. OpenAI-Compatible Chat Completions (GPT-6.x, Gemini, DeepSeek, Claude, MiniMax, GLM, Kimi)
 
 ```http
-POST /api/v1/videos/generations
+POST https://api.reapi.ai/v1/chat/completions
+Authorization: Bearer <REAPI_API_KEY>
 Content-Type: application/json
 ```
 
-Example:
-
 ```json
 {
-  "model": "doubao-seedance-2.0",
-  "prompt": "a cinematic red panda walking through bamboo",
-  "duration": 5,
-  "resolution": "720p"
+  "model": "gpt-6.3-astra",
+  "messages": [
+    { "role": "user", "content": "Write a concise SQL migration checklist." }
+  ]
 }
 ```
 
-## Submit Response
+## Asynchronous Media & Utility Endpoints
 
-Submission returns immediately with a task:
+All async endpoints return a task object immediately (`status: "processing"`).
+Poll `GET https://api.reapi.ai/v1/tasks/{id}` every 1–3 seconds until `completed` or `failed`.
 
-```json
-{
-  "id": "task_xxx",
-  "model": "gpt-image-2",
-  "status": "processing",
-  "created_at": 1735000000
-}
-```
+| Category | Endpoint | Representative Wire Model IDs |
+| --- | --- | --- |
+| Image generation & editing | `POST /v1/images/generations` | `nano-banana-3`, `gpt-image-2.6-flare-official`, `doubao-seedream-5-5`, `flux-3.1-image`, `kling-image-4-0` |
+| Video generation & post-processing | `POST /v1/videos/generations` | `seedance-2-6`, `kling-4-5-preview`, `veo3.1-quality`, `kling-v3-motion-control`, `topaz-video-upscaler`, `video-background-remover` |
+| Music, TTS & audio stems | `POST /v1/audio/generations` | `suno-music` (`version: "V6_1"`), `mureka-v9-song`, `speech-2.8-hd`, `audio-stem-separator`, `audio-voice-clean`, `audio-multistem` |
+| Speech-to-text (ASR) | `POST /v1/audio/transcriptions` | `asr-1.0` |
+| Text utilities | `POST /v1/humanize`, `/v1/essay`, `/v1/detect`, `/v1/moderations` | `humanize`, `ai-essay-writer`, `ai-text-detector`, `omni-moderation-latest` |
 
-## Poll Task
+### Media Input Rule
+
+All media inputs (`image_url`, `video_url`, `audio_url`) must be public HTTP(S) URLs. Base64 and `data:` URIs are rejected platform-wide.
+
+### Polling & Settlement
 
 ```http
-GET /api/v1/tasks/{id}
+GET https://api.reapi.ai/v1/tasks/{id}
+Authorization: Bearer <REAPI_API_KEY>
 ```
 
-Poll every 2-3 seconds. Polling does not consume credits.
+- Terminal statuses: `completed`, `failed`.
+- Generated media is mirrored to `cdn.reapi.ai` and normally retained for **30 days** — save outputs promptly.
+- Credits are prepaid (`1 credit = $0.001`). Check `usage.credits` on failed tasks: `0` means a full automatic refund; a positive value means post-generation moderation blocked delivery.
 
-Completed image output:
-
-```json
-{
-  "id": "task_xxx",
-  "model": "gpt-image-2",
-  "status": "completed",
-  "output": {
-    "image_urls": ["https://cdn.reapi.ai/media/.../0.png"]
-  },
-  "error": null
-}
-```
-
-Completed video output:
-
-```json
-{
-  "id": "task_xxx",
-  "model": "doubao-seedance-2.0",
-  "status": "completed",
-  "output": {
-    "video_urls": ["https://cdn.reapi.ai/media/.../0.mp4"]
-  },
-  "error": null
-}
-```
-
-Failed task:
-
-```json
-{
-  "id": "task_xxx",
-  "status": "failed",
-  "output": null,
-  "error": {
-    "code": 80006,
-    "message": "Request violates content policy"
-  }
-}
-```
-
-## Error Envelope
-
-HTTP errors return:
+### Error Envelope
 
 ```json
 {
@@ -133,20 +101,8 @@ HTTP errors return:
 }
 ```
 
-Common handling:
-
-- `400`: invalid request parameters.
-- `401`: missing, malformed, invalid, or revoked API key.
-- `402`: insufficient credits.
-- `404`: task not found or not owned by the API key's user.
-- `429`: rate limited; use `Retry-After`.
-- `5xx`: service or dependency issue. Retrying polling is safe. Avoid blind
-  retries of submission requests unless the user accepts creating a second task.
-
-## Public Docs
-
-For current model-specific parameters and pricing, use:
-
-```text
-https://reapi.ai/docs
-```
+- `400`: invalid parameters — fetch `https://reapi.ai/models/<slug>/llms.txt` to inspect the live schema.
+- `401`: missing, invalid, or revoked `REAPI_API_KEY`.
+- `402`: insufficient prepaid credits (`https://reapi.ai/pricing`).
+- `429`: rate limit (default 50 req/s per user, polling included) — honor `Retry-After`.
+- `5xx`: transient upstream error; safe to retry polling, confirm before re-submitting paid jobs.

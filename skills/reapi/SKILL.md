@@ -1,174 +1,100 @@
 ---
 name: reapi
-description: "Call public reAPI APIs to submit image/video generation tasks, poll task status, and return generated media URLs. Requires REAPI_API_KEY or REAPI_KEY from https://reapi.ai."
+description: "Unified AI API gateway skill for https://api.reapi.ai — call 134+ live LLM (Claude 5.6, GPT-6.x, Gemini, DeepSeek), image (Nano Banana 3, GPT Image 2.6, Seedream 5.5, FLUX 3.1), video (Seedance 2.6, Kling 4.5, Veo 3.1, Topaz 4K), audio/music (Suno V6.1, Mureka V9, MiniMax Speech/ASR, vocal remover), and text models with one REAPI_API_KEY at 25%-65% below official rates."
+env:
+  - name: REAPI_API_KEY
+    description: "reAPI API key from https://reapi.ai/settings/apikeys"
+    required: true
+    secret: true
+  - name: REAPI_BASE_URL
+    description: "Optional gateway override. Defaults to https://api.reapi.ai"
+    required: false
+    secret: false
 ---
 
-# reAPI
+# reAPI Unified Gateway Skill
 
-Use reAPI's public API to submit asynchronous image/video generation tasks and
-poll for generated media URLs.
+Use `https://api.reapi.ai` to call 134+ live language, image, video, audio, and text models with a single prepaid balance (`1 credit = $0.001`) and one `REAPI_API_KEY`.
 
-Default API base URL: `https://reapi.ai`.
+## Discovery First (Never Guess Schemas or Prices)
 
-## Security
+The model catalog updates frequently. Before submitting a paid request:
 
-This skill is safe to publish. Keep it that way:
+1. Check live rates across all 134+ models:
+   ```bash
+   python3 scripts/reapi.py prices --grep claude
+   ```
+   (Reads `https://reapi.ai/model-prices.md` with no API key required.)
+2. Fetch the exact input schema and live price for any model slug:
+   ```bash
+   python3 scripts/reapi.py spec seedance-2-6
+   ```
+   (Reads `https://reapi.ai/models/<slug>/llms.txt`.)
+3. Confirm key setup:
+   ```bash
+   python3 scripts/reapi.py config
+   ```
 
-- Do not add private repository paths, internal implementation details,
-  deployment secrets, database URLs, or API keys.
-- Treat all request examples as public API usage examples.
-- Never paste a user's API key in the final answer.
+If `REAPI_API_KEY` is missing, instruct the user to create a key at `https://reapi.ai/settings/apikeys` and export `REAPI_API_KEY` locally. Never ask the user to paste an API key into chat.
 
-## Configuration
+## Endpoints on `https://api.reapi.ai`
 
-Required:
+| Task | Transport | Endpoint |
+| --- | --- | --- |
+| Claude 5.6 / 5.5 / Fable (native Anthropic) | Sync JSON/SSE | `POST /v1/messages` (`x-api-key`) |
+| GPT-6.x / Gemini / DeepSeek / MiniMax / GLM / Kimi | Sync JSON/SSE | `POST /v1/chat/completions` (`Bearer`) |
+| Image generation & editing | Async task | `POST /v1/images/generations` → `GET /v1/tasks/{id}` |
+| Video generation, upscaling & matting | Async task | `POST /v1/videos/generations` → `GET /v1/tasks/{id}` |
+| Music, TTS & stem separation | Async task | `POST /v1/audio/generations` → `GET /v1/tasks/{id}` |
+| Speech-to-text (ASR) | Async task | `POST /v1/audio/transcriptions` → `GET /v1/tasks/{id}` |
+| Text utilities | Async task | `POST /v1/humanize`, `/v1/essay`, `/v1/detect` |
+| Streamable HTTP MCP | JSON-RPC | `https://api.reapi.ai/api/mcp` (`Bearer`) |
 
-- `REAPI_API_KEY` or `REAPI_KEY`: reAPI bearer token.
+## Quick Commands
 
-Get an API key:
-
-1. Open `https://reapi.ai`.
-2. Sign in or create an account.
-3. Go to Dashboard -> API Keys.
-4. Create a new key and copy it once.
-5. Set it in the shell before using this skill:
-
-```bash
-export REAPI_API_KEY="rk_live_xxx"
-```
-
-Optional:
-
-- `REAPI_BASE_URL`: override the API base URL. Defaults to `https://reapi.ai`.
-
-If the API key is missing, ask the user to configure it. Do not ask them to paste
-the key into chat unless there is no safer option. Direct them to
-`https://reapi.ai` to create the key.
-
-## Quick Start
-
-Use the bundled script from this skill directory.
-
-Check configuration:
+### 1. Call Claude 5.6 (60% below Anthropic list price)
 
 ```bash
-python3 scripts/reapi.py config
+python3 scripts/reapi.py messages \
+  --model claude-opus-5-6 \
+  --prompt "Audit this Postgres migration for lock hazards." \
+  --text-only
 ```
 
-List bundled model examples:
+### 2. Call GPT-6.3 Astra / Gemini / DeepSeek
 
 ```bash
-python3 scripts/reapi.py models
+python3 scripts/reapi.py chat \
+  --model gpt-6.3-astra \
+  --prompt "Draft a TypeScript retry wrapper with exponential backoff." \
+  --text-only
 ```
 
-Print an example payload:
+### 3. Generate an Image (Nano Banana 3 / Seedream 5.5 / GPT Image 2.6)
 
 ```bash
-python3 scripts/reapi.py example gpt-image-2
+python3 scripts/reapi.py submit images --wait --markdown \
+  --json '{"model":"nano-banana-3","prompt":"Matte ceramic pour-over coffee dripper with brass rim, studio packshot","resolution":"2k","output_format":"png"}'
 ```
 
-Print a ready-to-run command for a model:
+### 4. Generate a Video (Seedance 2.6 / Kling 4.5 / Veo 3.1)
 
 ```bash
-python3 scripts/reapi.py example gpt-image-2 --with-command
+python3 scripts/reapi.py submit videos --wait --markdown \
+  --json '{"model":"seedance-2-6","prompt":"35mm tracking shot of a crimson coastal streetcar at golden sunrise","size":"16:9","resolution":"720p","duration":5,"generate_audio":true}'
 ```
 
-Submit an image task and wait for completion:
+### 5. Generate Music or Speech (Suno V6.1 / MiniMax Speech 2.8)
 
 ```bash
-python3 scripts/reapi.py submit images \
-  --wait \
-  --json '{"model":"gpt-image-2","prompt":"a cute red panda eating bamboo","size":"1:1"}'
+python3 scripts/reapi.py submit audio --wait --markdown \
+  --json '{"model":"suno-music","version":"V6_1","custom_mode":false,"instrumental":false,"prompt":"Late-night neo-soul duet with warm Rhodes piano and acoustic bass"}'
 ```
 
-Submit a video task and wait for completion:
+## Safety & Billing Guardrails
 
-```bash
-python3 scripts/reapi.py submit videos \
-  --wait \
-  --json '{"model":"doubao-seedance-2.0","prompt":"a cinematic red panda walking through bamboo","duration":5,"resolution":"720p"}'
-```
-
-Poll an existing task:
-
-```bash
-python3 scripts/reapi.py wait task_xxx
-```
-
-Get a task once:
-
-```bash
-python3 scripts/reapi.py get task_xxx
-```
-
-Submit by model id and let the CLI pick the endpoint from the bundled catalog:
-
-```bash
-python3 scripts/reapi.py submit-model gpt-image-2 \
-  --wait \
-  --json '{"prompt":"a cute red panda","size":"1:1"}'
-```
-
-## Model IDs
-
-Use only canonical `model` values documented by reAPI. Do not invent or rely on
-community aliases when submitting requests or reporting results. If the user
-gives an undocumented nickname, ask for the exact reAPI model ID or list the
-documented candidates from `references/models.json`.
-
-## API Workflow
-
-1. Submit to `/api/v1/images/generations` or `/api/v1/videos/generations`.
-2. Read `id` from the response.
-3. Poll `GET /api/v1/tasks/{id}` every 2-3 seconds.
-4. On `status: "completed"`, return URLs from `output.image_urls`,
-   or `output.video_urls`.
-5. On `status: "failed"`, report `error.code` and `error.message`.
-
-Polling does not consume credits. Submission requests consume credits based on
-the selected model and parameters.
-
-## Raw Curl
-
-```bash
-curl https://reapi.ai/api/v1/images/generations \
-  -H "Authorization: Bearer $REAPI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"gpt-image-2","prompt":"a cute red panda","size":"1:1"}'
-```
-
-```bash
-curl https://reapi.ai/api/v1/tasks/task_xxx \
-  -H "Authorization: Bearer $REAPI_API_KEY"
-```
-
-## Error Handling
-
-reAPI errors use:
-
-```json
-{
-  "error": {
-    "code": 20002,
-    "message": "Missing required parameter",
-    "request_id": "req_xxx"
-  }
-}
-```
-
-Handling rules:
-
-- `400`, `401`, `402`, `404`: fix the request or credentials.
-- `429`: retry after the `Retry-After` header.
-- `500`, `502`, `503`, `504`: for polling, retry with backoff when appropriate.
-  For submission, avoid blind retries unless the user accepts the possibility of
-  creating a second task.
-- Completed HTTP polling with `status: "failed"` is a task failure; report the
-  task's `error.code` and `error.message`.
-
-## References
-
-- `references/API.md`: public endpoint, task, auth, and response notes.
-- `references/MODELS.md`: bundled model examples and common parameters.
-- `references/models.json`: machine-readable examples used by the CLI.
-- Public docs: `https://reapi.ai/docs`
+- **Confirm paid spend**: state the chosen model, estimated cost (from `spec <slug>`), and output format before running expensive video or batch jobs.
+- **Public media URLs only**: `image_url`, `video_url`, and `audio_url` must be public HTTP(S) URLs (no base64 or `data:` URIs).
+- **Save outputs within 30 days**: generated media on `cdn.reapi.ai` expires after 30 days.
+- **Check refunds on failure**: inspect `usage.credits` on failed tasks (`0` = full automatic refund).
+- **Do not retry paid submits blindly**: on timeout, poll the returned `task_id` with `python3 scripts/reapi.py wait <task_id>` instead of creating duplicate jobs.

@@ -1,231 +1,54 @@
-# reAPI Model Examples
+# Bundled reAPI Model Quick Reference
 
-This file is a bundled quick reference, not the canonical source. For current
-model-specific parameters and pricing, use `https://reapi.ai/docs`.
+> Full live catalog (134+ models with real-time pricing): `https://reapi.ai/model-prices.md`
+> Per-model exact parameter schema: `https://reapi.ai/models/<slug>/llms.txt`
 
-The CLI reads `references/models.json` for `models` and `example` commands.
+## Language Models (Sync: `/v1/messages` or `/v1/chat/completions`)
 
-## Image Models
+| Wire ID | Slug | Endpoint | Highlights |
+| --- | --- | --- | --- |
+| `claude-opus-5-6` | `claude-opus-5-6` | `/v1/messages` | Anthropic flagship reasoning & coding (-60% vs list) |
+| `claude-sonnet-5-6` | `claude-sonnet-5-6` | `/v1/messages` | Daily coding & agent workflows (-60% vs list) |
+| `claude-haiku-5-5` | `claude-haiku-5-5` | `/v1/messages` | Fast extraction & routing (-60% vs list) |
+| `gpt-6.3-astra` | `gpt-6-3-astra` | `/v1/chat/completions` | OpenAI flagship reasoning (-25% vs list) |
+| `gemini-helium` | `gemini-helium` | `/v1/chat/completions` | Google long-context multimodal (-50% vs list) |
+| `deepseek-v4.1-flash-1214` | `deepseek-v4-1-flash-1214` | `/v1/chat/completions` | Ultra-cheap batch LLM ($0.01/1M in, -31% vs list) |
+| `MiniMax-M4` | `minimax-m4` | `/v1/chat/completions` | Cost-effective coding & chat (-30% vs list) |
 
-### `gpt-image-2`
+## Image Models (Async: `/v1/images/generations`)
 
-Endpoint: `images`
+| Wire ID | Slug | Highlights |
+| --- | --- | --- |
+| `nano-banana-3` | `nano-banana-3` | 1K/2K/4K, native transparent PNG packshots |
+| `gpt-image-2.6-flare-official` | `gpt-image-2-6` | Strict instruction following & text layout |
+| `doubao-seedream-5-5` | `seedream-5-5` | Commercial editorial photography & typography |
+| `flux-3.1-image` | `flux-3-1-image` | Photorealistic lighting & aspect control |
+| `kling-image-4-0` | `kling-image-4-0` | 2K commercial & reference-consistent visuals |
 
-```json
-{
-  "model": "gpt-image-2",
-  "prompt": "a cute red panda eating bamboo, photorealistic",
-  "size": "1:1"
-}
-```
+## Video Models (Async: `/v1/videos/generations`)
 
-Common fields: `model`, `prompt`, `size`, `resolution`, `n`, `image_urls`.
+| Wire ID | Slug | Highlights |
+| --- | --- | --- |
+| `seedance-2-6` | `seedance-2-6` | Cinematic T2V/I2V with native synchronized audio |
+| `kling-4-5-preview` | `kling-4-5-preview` | 1080p high-motion camera choreography |
+| `veo3.1-quality` | `veo3-1` | Photorealistic cinema & native foley audio |
+| `kling-v3-motion-control` | `kling-motion-control` | Motion transfer from reference video to subject image |
+| `topaz-video-upscaler` | `topaz-video-upscaler` | 2x/4x neural video super-resolution |
+| `video-background-remover` | `video-background-remover` | Alpha WebM/VP9 transparent video matting |
 
-### `gpt-image-2-official`
+## Audio & Music Models (Async: `/v1/audio/generations` or `/v1/audio/transcriptions`)
 
-Endpoint: `images`
+| Wire ID | Slug | Endpoint | Highlights |
+| --- | --- | --- | --- |
+| `suno-music` (`version: "V6_1"`) | `suno-v6-1` | `/v1/audio/generations` | Full vocal/instrumental tracks (2 songs per call) |
+| `mureka-v9-song` | `mureka-v9-song` | `/v1/audio/generations` | Lyrics-to-song in MP3/WAV/FLAC |
+| `speech-2.8-hd` | `minimax-speech-2-8` | `/v1/audio/generations` | Expressive TTS with pause/emotion tags |
+| `audio-stem-separator` | `vocal-remover` | `/v1/audio/generations` | Isolate vocals or accompaniment stems |
+| `asr-1.0` | `minimax-asr-1-0` | `/v1/audio/transcriptions` | Accurate long-form transcription ($0.187/hr) |
 
-```json
-{
-  "model": "gpt-image-2-official",
-  "prompt": "a studio product photo of a ceramic espresso cup",
-  "size": "1:1",
-  "quality": "medium"
-}
-```
+## Text Utility Models
 
-Common fields: `model`, `prompt`, `size`, `quality`, `n`, `image_urls`,
-`mask_url`, `background`, `output_format`, `output_compression`.
-
-### Gemini image preview family
-
-Endpoint: `images`
-
-Model IDs include:
-
-- `gemini-2.5-flash-image-preview`
-- `gemini-2.5-flash-image-preview-official`
-- `gemini-3-pro-image-preview`
-- `gemini-3-pro-image-preview-official`
-- `gemini-3.1-flash-image-preview`
-- `gemini-3.1-flash-image-preview-official`
-
-Example:
-
-```json
-{
-  "model": "gemini-3-pro-image-preview",
-  "prompt": "editorial fashion portrait, clean studio lighting",
-  "size": "1:1",
-  "n": 1
-}
-```
-
-Common fields: `model`, `prompt`, `size`, `resolution`, `n`, `image_urls`.
-For Google search grounding fields such as `google_search` and
-`google_image_search`, check
-`https://reapi.ai/docs/gemini-3-1-flash-image-preview`.
-
-### `doubao-seedream-5-0-lite`
-
-Endpoint: `images`
-
-```json
-{
-  "model": "doubao-seedream-5-0-lite",
-  "prompt": "a bright illustrated travel poster for Kyoto",
-  "aspect_ratio": "3:4",
-  "resolution": "2K",
-  "n": 1
-}
-```
-
-Common fields: `model`, `prompt`, `aspect_ratio`, `resolution`, `n`,
-`image_urls`, `sequential_image_generation`,
-`sequential_image_generation_options`.
-
-## Video Models
-
-### Seedance 2.0 family
-
-Endpoint: `videos`
-
-Model IDs include:
-
-- `doubao-seedance-2.0`
-- `doubao-seedance-2.0-fast`
-- `doubao-seedance-2.0-face`
-- `doubao-seedance-2.0-fast-face`
-
-```json
-{
-  "model": "doubao-seedance-2.0",
-  "prompt": "a cinematic red panda walking through bamboo",
-  "duration": 5,
-  "resolution": "720p",
-  "size": "16:9"
-}
-```
-
-Common fields: `model`, `prompt`, `duration`, `size`, `resolution`, `seed`,
-`generate_audio`, `return_last_frame`, `image_urls`, `image_with_roles`,
-`video_urls`, `audio_urls`, `tools`.
-
-### Seedance 2.0 beta family
-
-Endpoint: `videos`
-
-Model IDs include:
-
-- `seedance-2.0-beta`
-- `seedance-2.0-fast-beta`
-
-```json
-{
-  "model": "seedance-2.0-beta",
-  "prompt": "a handheld shot of a robot barista making latte art",
-  "duration": 5,
-  "aspect_ratio": "16:9",
-  "resolution": "720p"
-}
-```
-
-Common fields: `model`, `prompt`, `duration`, `aspect_ratio`, `resolution`,
-`generate_audio`, `return_last_frame`, `first_frame_url`, `last_frame_url`,
-`reference_image_urls`, `reference_video_urls`, `reference_audio_urls`,
-`web_search`, `nsfw_checker`.
-
-### `happyhorse-1.0` and `happyhorse-1.0-official`
-
-Endpoint: `videos`
-
-```json
-{
-  "model": "happyhorse-1.0",
-  "prompt": "a playful clay animation of a tiny chef cooking pancakes",
-  "duration": 5,
-  "resolution": "720p",
-  "size": "16:9"
-}
-```
-
-Common fields: `model`, `prompt`, `duration`, `resolution`, `size`,
-`first_frame_image`, `image_urls`, `video_url`, `audio_setting`, `watermark`.
-
-### `enhance-video-1.0`
-
-Endpoint: `videos`
-
-```json
-{
-  "model": "enhance-video-1.0",
-  "video_url": "https://example.com/input.mp4",
-  "resolution": "1080p",
-  "tool_version": "standard"
-}
-```
-
-Common fields: `model`, `video_url`, `resolution`, `tool_version`, `scene`,
-`resolution_limit`, `fps`, `client_token`, `callback_args`.
-
-### Vidu Q3
-
-Endpoint: `videos`
-
-Model IDs include:
-
-- `viduq3-pro`
-- `viduq3-turbo`
-
-```json
-{
-  "model": "viduq3-pro",
-  "prompt": "a sweeping drone shot over a neon coastal city",
-  "duration": 5,
-  "size": "16:9"
-}
-```
-
-Common fields: `model`, `prompt`, `duration`, `size`, `image_urls`,
-`first_frame_image`, `last_frame_image`, `audio`.
-
-### `grok-imagine-1.0-video`
-
-Endpoint: `videos`
-
-```json
-{
-  "model": "grok-imagine-1.0-video",
-  "prompt": "a surreal glass forest under moonlight",
-  "duration": 6,
-  "aspect_ratio": "16:9"
-}
-```
-
-Common fields: `model`, `prompt`, `duration`, `aspect_ratio`, `image_urls`.
-
-### VEO 3.1 family
-
-Endpoint: `videos`
-
-Model IDs include:
-
-- `veo3.1-fast`
-- `veo3.1-quality`
-- `veo3.1-lite`
-- `veo3.1-fast-official`
-- `veo3.1-quality-official`
-
-```json
-{
-  "model": "veo3.1-fast",
-  "prompt": "a documentary shot of waves crashing against black rocks",
-  "aspect_ratio": "16:9"
-}
-```
-
-Common fields vary by channel. Check `https://reapi.ai/docs/veo3-1` before
-using advanced fields such as `first_frame_image`, `last_frame_image`,
-`negative_prompt`, `seed`, `sample_count`, `generate_audio`,
-`person_generation`, `resize_mode`, `enhance_prompt`, `enable_gif`,
-`generation_type`, `source_task_id`, and `raw`.
+| Wire ID | Slug | Endpoint | Highlights |
+| --- | --- | --- | --- |
+| `humanize` | `humanize` | `/v1/humanize` | Natural human prose rewriting |
+| `ai-text-detector` | `ai-text-detector` | `/v1/detect` | AI-written probability scoring |

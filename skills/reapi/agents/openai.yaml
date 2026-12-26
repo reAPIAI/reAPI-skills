@@ -1,4 +1,4 @@
 interface:
   display_name: "reAPI"
-  short_description: "Generate media with reAPI"
-  default_prompt: "Use $reapi to generate an image with the public reAPI service."
+  short_description: "Call 134+ LLM, image, video, and audio models on api.reapi.ai"
+  default_prompt: "Use $reapi to check live pricing and run a model on https://api.reapi.ai."

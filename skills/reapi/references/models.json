@@ -1,292 +1,365 @@
 {
+  "gateway": "https://api.reapi.ai",
+  "live_prices_url": "https://reapi.ai/model-prices.md",
   "models": [
     {
-      "id": "gpt-image-2",
-      "endpoint": "images",
-      "description": "Image generation and editing",
+      "id": "claude-opus-5-6",
+      "slug": "claude-opus-5-6",
+      "vendor": "Anthropic",
+      "endpoint": "messages",
+      "description": "Flagship Claude Opus 5.6 reasoning & coding model (-60% vs Anthropic list price)",
       "example": {
-        "model": "gpt-image-2",
-        "prompt": "a cute red panda eating bamboo, photorealistic",
-        "size": "1:1"
+        "model": "claude-opus-5-6",
+        "max_tokens": 1024,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Review this SQL migration for lock contention risks."
+          }
+        ]
       }
     },
     {
-      "id": "gpt-image-2-official",
-      "endpoint": "images",
-      "description": "Official/stable gpt-image-2 channel",
+      "id": "claude-sonnet-5-6",
+      "slug": "claude-sonnet-5-6",
+      "vendor": "Anthropic",
+      "endpoint": "messages",
+      "description": "Balanced Claude Sonnet 5.6 daily engineering model (-60% vs Anthropic list price)",
       "example": {
-        "model": "gpt-image-2-official",
-        "prompt": "a studio product photo of a ceramic espresso cup",
-        "size": "1:1",
-        "quality": "medium"
+        "model": "claude-sonnet-5-6",
+        "max_tokens": 1024,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write a TypeScript exponential backoff helper with jitter."
+          }
+        ]
       }
     },
     {
-      "id": "gemini-2.5-flash-image-preview",
-      "endpoint": "images",
-      "description": "Gemini 2.5 Flash image preview",
+      "id": "claude-haiku-5-5",
+      "slug": "claude-haiku-5-5",
+      "vendor": "Anthropic",
+      "endpoint": "messages",
+      "description": "Low-latency Claude Haiku 5.5 classification & extraction model (-60% vs official)",
       "example": {
-        "model": "gemini-2.5-flash-image-preview",
-        "prompt": "a clean editorial product image of wireless headphones",
-        "size": "1:1",
-        "n": 1
+        "model": "claude-haiku-5-5",
+        "max_tokens": 512,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Extract product name, price, and currency as JSON."
+          }
+        ]
       }
     },
     {
-      "id": "gemini-2.5-flash-image-preview-official",
-      "endpoint": "images",
-      "description": "Official Gemini 2.5 Flash image preview channel",
+      "id": "gpt-6.3-astra",
+      "slug": "gpt-6-3-astra",
+      "vendor": "OpenAI",
+      "endpoint": "chat",
+      "description": "Flagship OpenAI GPT-6.3 Astra reasoning & coding model (-25% vs OpenAI list price)",
       "example": {
-        "model": "gemini-2.5-flash-image-preview-official",
-        "prompt": "a clean editorial product image of wireless headphones",
-        "size": "1:1",
-        "n": 1
+        "model": "gpt-6.3-astra",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Design an idempotent webhook ingestion worker in Postgres."
+          }
+        ]
       }
     },
     {
-      "id": "gemini-3-pro-image-preview",
-      "endpoint": "images",
-      "description": "Gemini 3 Pro image preview",
+      "id": "gemini-helium",
+      "slug": "gemini-helium",
+      "vendor": "Google",
+      "endpoint": "chat",
+      "description": "Google Gemini Helium multimodal & long-context model (-50% vs Google list price)",
       "example": {
-        "model": "gemini-3-pro-image-preview",
-        "prompt": "editorial fashion portrait, clean studio lighting",
-        "size": "1:1",
-        "n": 1
+        "model": "gemini-helium",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Compare three caching architectures for a multi-region API."
+          }
+        ]
       }
     },
     {
-      "id": "gemini-3-pro-image-preview-official",
-      "endpoint": "images",
-      "description": "Official Gemini 3 Pro image preview channel",
+      "id": "deepseek-v4.1-flash-1214",
+      "slug": "deepseek-v4-1-flash-1214",
+      "vendor": "DeepSeek",
+      "endpoint": "chat",
+      "description": "Ultra-low-cost DeepSeek V4.1 Flash 1214 high-throughput LLM (-31% vs official)",
       "example": {
-        "model": "gemini-3-pro-image-preview-official",
-        "prompt": "editorial fashion portrait, clean studio lighting",
-        "size": "1:1",
-        "n": 1
+        "model": "deepseek-v4.1-flash-1214",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Summarize these release notes into three bullet points."
+          }
+        ]
       }
     },
     {
-      "id": "gemini-3.1-flash-image-preview",
-      "endpoint": "images",
-      "description": "Gemini 3.1 Flash image preview",
+      "id": "MiniMax-M4",
+      "slug": "minimax-m4",
+      "vendor": "MiniMax",
+      "endpoint": "chat",
+      "description": "MiniMax M4 general-purpose reasoning & coding LLM (-30% vs official)",
       "example": {
-        "model": "gemini-3.1-flash-image-preview",
-        "prompt": "a cinematic concept image of a futuristic train station",
-        "size": "16:9",
-        "n": 1
+        "model": "MiniMax-M4",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Outline a launch checklist for a developer CLI tool."
+          }
+        ]
       }
     },
     {
-      "id": "gemini-3.1-flash-image-preview-official",
+      "id": "nano-banana-3",
+      "slug": "nano-banana-3",
+      "vendor": "Google",
       "endpoint": "images",
-      "description": "Official Gemini 3.1 Flash image preview channel",
+      "description": "Google Nano Banana 3 image generation & transparent PNG packshots (1K/2K/4K)",
       "example": {
-        "model": "gemini-3.1-flash-image-preview-official",
-        "prompt": "a cinematic concept image of a futuristic train station",
-        "size": "16:9",
-        "n": 1
+        "model": "nano-banana-3",
+        "prompt": "A matte ceramic pour-over coffee dripper with a brushed brass rim, studio packshot lighting",
+        "resolution": "2k",
+        "background": "transparent",
+        "output_format": "png"
       }
     },
     {
-      "id": "doubao-seedream-5-0-lite",
+      "id": "gpt-image-2.6-flare-official",
+      "slug": "gpt-image-2-6",
+      "vendor": "OpenAI",
       "endpoint": "images",
-      "description": "Seedream 5.0 Lite image generation",
+      "description": "OpenAI GPT Image 2.6 instruction-following image generation & editing",
       "example": {
-        "model": "doubao-seedream-5-0-lite",
-        "prompt": "a bright illustrated travel poster for Kyoto",
-        "aspect_ratio": "3:4",
-        "resolution": "2K",
-        "n": 1
-      }
-    },
-    {
-      "id": "doubao-seedance-2.0",
-      "endpoint": "videos",
-      "description": "Seedance 2.0 video generation",
-      "example": {
-        "model": "doubao-seedance-2.0",
-        "prompt": "a cinematic red panda walking through bamboo",
-        "duration": 5,
-        "resolution": "720p",
+        "model": "gpt-image-2.6-flare-official",
+        "prompt": "Editorial architectural photo of a sunlit Japanese timber studio desk, 35mm film grain",
         "size": "16:9"
       }
     },
     {
-      "id": "doubao-seedance-2.0-fast",
-      "endpoint": "videos",
-      "description": "Seedance 2.0 fast video generation",
+      "id": "doubao-seedream-5-5",
+      "slug": "seedream-5-5",
+      "vendor": "ByteDance",
+      "endpoint": "images",
+      "description": "ByteDance Seedream 5.5 high-aesthetic 2K/4K image synthesis & text rendering",
       "example": {
-        "model": "doubao-seedance-2.0-fast",
-        "prompt": "a cinematic red panda walking through bamboo",
-        "duration": 5,
-        "resolution": "720p",
-        "size": "16:9"
+        "model": "doubao-seedream-5-5",
+        "prompt": "A frosted glass perfume bottle on travertine stone, soft natural morning light",
+        "size": "2K"
       }
     },
     {
-      "id": "doubao-seedance-2.0-face",
-      "endpoint": "videos",
-      "description": "Seedance 2.0 face-focused video generation",
+      "id": "flux-3.1-image",
+      "slug": "flux-3-1-image",
+      "vendor": "Black Forest Labs",
+      "endpoint": "images",
+      "description": "Black Forest Labs FLUX 3.1 Image photorealistic generation & aspect control",
       "example": {
-        "model": "doubao-seedance-2.0-face",
-        "prompt": "a close-up cinematic portrait with subtle movement",
-        "duration": 5,
-        "resolution": "720p",
-        "size": "16:9"
-      }
-    },
-    {
-      "id": "doubao-seedance-2.0-fast-face",
-      "endpoint": "videos",
-      "description": "Seedance 2.0 fast face-focused video generation",
-      "example": {
-        "model": "doubao-seedance-2.0-fast-face",
-        "prompt": "a close-up cinematic portrait with subtle movement",
-        "duration": 5,
-        "resolution": "720p",
-        "size": "16:9"
-      }
-    },
-    {
-      "id": "seedance-2.0-beta",
-      "endpoint": "videos",
-      "description": "Seedance 2.0 beta channel",
-      "example": {
-        "model": "seedance-2.0-beta",
-        "prompt": "a handheld shot of a robot barista making latte art",
-        "duration": 5,
-        "aspect_ratio": "16:9",
-        "resolution": "720p"
-      }
-    },
-    {
-      "id": "seedance-2.0-fast-beta",
-      "endpoint": "videos",
-      "description": "Seedance 2.0 fast beta channel",
-      "example": {
-        "model": "seedance-2.0-fast-beta",
-        "prompt": "a handheld shot of a robot barista making latte art",
-        "duration": 5,
-        "aspect_ratio": "16:9",
-        "resolution": "720p"
-      }
-    },
-    {
-      "id": "happyhorse-1.0",
-      "endpoint": "videos",
-      "description": "HappyHorse 1.0 video generation",
-      "example": {
-        "model": "happyhorse-1.0",
-        "prompt": "a playful clay animation of a tiny chef cooking pancakes",
-        "duration": 5,
-        "resolution": "720p",
-        "size": "16:9"
-      }
-    },
-    {
-      "id": "happyhorse-1.0-official",
-      "endpoint": "videos",
-      "description": "Official HappyHorse 1.0 channel",
-      "example": {
-        "model": "happyhorse-1.0-official",
-        "prompt": "a playful clay animation of a tiny chef cooking pancakes",
-        "duration": 5,
-        "resolution": "720p",
-        "size": "16:9"
-      }
-    },
-    {
-      "id": "enhance-video-1.0",
-      "endpoint": "videos",
-      "description": "Video enhancement",
-      "example": {
-        "model": "enhance-video-1.0",
-        "video_url": "https://example.com/input.mp4",
-        "resolution": "1080p",
-        "tool_version": "standard"
-      }
-    },
-    {
-      "id": "viduq3-pro",
-      "endpoint": "videos",
-      "description": "Vidu Q3 Pro video generation",
-      "example": {
-        "model": "viduq3-pro",
-        "prompt": "a sweeping drone shot over a neon coastal city",
-        "duration": 5,
-        "size": "16:9"
-      }
-    },
-    {
-      "id": "viduq3-turbo",
-      "endpoint": "videos",
-      "description": "Vidu Q3 Turbo video generation",
-      "example": {
-        "model": "viduq3-turbo",
-        "prompt": "a sweeping drone shot over a neon coastal city",
-        "duration": 5,
-        "size": "16:9"
-      }
-    },
-    {
-      "id": "grok-imagine-1.0-video",
-      "endpoint": "videos",
-      "description": "Grok Imagine video generation",
-      "example": {
-        "model": "grok-imagine-1.0-video",
-        "prompt": "a surreal glass forest under moonlight",
-        "duration": 6,
+        "model": "flux-3.1-image",
+        "prompt": "Industrial design photograph of an anodized aluminum mechanical keyboard on warm oak",
         "aspect_ratio": "16:9"
       }
     },
     {
-      "id": "veo3.1-fast",
-      "endpoint": "videos",
-      "description": "VEO 3.1 fast channel",
+      "id": "kling-image-4-0",
+      "slug": "kling-image-4-0",
+      "vendor": "Kuaishou",
+      "endpoint": "images",
+      "description": "Kling Image 4.0 2K commercial photography & reference consistency",
       "example": {
-        "model": "veo3.1-fast",
-        "prompt": "a documentary shot of waves crashing against black rocks",
+        "model": "kling-image-4-0",
+        "prompt": "Studio e-commerce packshot of running sneakers suspended above pale slate stone",
+        "aspect_ratio": "1:1"
+      }
+    },
+    {
+      "id": "seedance-2-6",
+      "slug": "seedance-2-6",
+      "vendor": "ByteDance",
+      "endpoint": "videos",
+      "description": "ByteDance Seedance 2.6 cinematic text/image-to-video with native synchronized audio",
+      "example": {
+        "model": "seedance-2-6",
+        "prompt": "35mm tracking shot of a gleaming crimson vintage streetcar climbing a misty coastal hill at sunrise, natural ambient sound",
+        "size": "16:9",
+        "resolution": "720p",
+        "duration": 5,
+        "generate_audio": true
+      }
+    },
+    {
+      "id": "kling-4-5-preview",
+      "slug": "kling-4-5-preview",
+      "vendor": "Kuaishou",
+      "endpoint": "videos",
+      "description": "Kling 4.5 Preview high-motion 1080p video generation with camera control",
+      "example": {
+        "model": "kling-4-5-preview",
+        "prompt": "Slow 360-degree studio turntable orbit around a matte black espresso machine with rising steam",
+        "resolution": "1080p",
+        "duration": 5,
         "aspect_ratio": "16:9"
       }
     },
     {
       "id": "veo3.1-quality",
+      "slug": "veo3-1",
+      "vendor": "Google",
       "endpoint": "videos",
-      "description": "VEO 3.1 quality channel",
+      "description": "Google Veo 3.1 photorealistic video generation with native sound design",
       "example": {
         "model": "veo3.1-quality",
-        "prompt": "a documentary shot of waves crashing against black rocks",
-        "aspect_ratio": "16:9"
+        "prompt": "Macro slow-motion pour of golden honey onto warm sourdough toast in morning kitchen light",
+        "aspect_ratio": "16:9",
+        "duration": 8
       }
     },
     {
-      "id": "veo3.1-lite",
+      "id": "kling-v3-motion-control",
+      "slug": "kling-motion-control",
+      "vendor": "Kuaishou",
       "endpoint": "videos",
-      "description": "VEO 3.1 lite channel",
+      "description": "Kling Motion Control: transfer reference video motion onto a target subject image",
       "example": {
-        "model": "veo3.1-lite",
-        "prompt": "a documentary shot of waves crashing against black rocks",
-        "aspect_ratio": "16:9"
+        "model": "kling-v3-motion-control",
+        "prompt": "Keep the subject consistent and follow the reference motion, clean studio lighting",
+        "image_url": "https://example.com/subject.webp",
+        "video_url": "https://example.com/reference-motion.mp4",
+        "character_orientation": "image",
+        "mode": "std"
       }
     },
     {
-      "id": "veo3.1-fast-official",
+      "id": "topaz-video-upscaler",
+      "slug": "topaz-video-upscaler",
+      "vendor": "Topaz Labs",
       "endpoint": "videos",
-      "description": "Official VEO 3.1 fast channel",
+      "description": "Topaz Video Upscaler: 2x/4x video super-resolution and restoration",
       "example": {
-        "model": "veo3.1-fast-official",
-        "prompt": "a documentary shot of waves crashing against black rocks",
-        "aspect_ratio": "16:9"
+        "model": "topaz-video-upscaler",
+        "video_url": "https://example.com/source-480p.mp4",
+        "upscale_factor": "2"
       }
     },
     {
-      "id": "veo3.1-quality-official",
+      "id": "video-background-remover",
+      "slug": "video-background-remover",
+      "vendor": "reAPI",
       "endpoint": "videos",
-      "description": "Official VEO 3.1 quality channel",
+      "description": "Video Background Remover: alpha-channel WebM/VP9 matting or solid replacement",
       "example": {
-        "model": "veo3.1-quality-official",
-        "prompt": "a documentary shot of waves crashing against black rocks",
-        "aspect_ratio": "16:9"
+        "model": "video-background-remover",
+        "video_url": "https://example.com/source.mp4",
+        "background": {
+          "type": "transparent",
+          "transparent_format": "webm_vp9"
+        }
+      }
+    },
+    {
+      "id": "suno-music",
+      "slug": "suno-v6-1",
+      "vendor": "Suno",
+      "endpoint": "audio",
+      "description": "Suno V6.1 full-song vocal & instrumental music generation (returns 2 tracks)",
+      "example": {
+        "model": "suno-music",
+        "version": "V6_1",
+        "custom_mode": false,
+        "instrumental": false,
+        "prompt": "Late-night neo-soul duet with warm Rhodes piano, crisp dry snare, and clean acoustic bass"
+      }
+    },
+    {
+      "id": "mureka-v9-song",
+      "slug": "mureka-v9-song",
+      "vendor": "Mureka",
+      "endpoint": "audio",
+      "description": "Mureka V9 lyrics-to-song generation in MP3, WAV, or FLAC",
+      "example": {
+        "model": "mureka-v9-song",
+        "lyrics": "[Verse 1]\nCity lights flicker on wet asphalt\n[Chorus]\nKeep driving past midnight",
+        "prompt": "Dream pop with warm analog synths, brushed drums, 96 bpm",
+        "number_of_songs": 1,
+        "output_format": "mp3"
+      }
+    },
+    {
+      "id": "speech-2.8-hd",
+      "slug": "minimax-speech-2-8",
+      "vendor": "MiniMax",
+      "endpoint": "audio",
+      "description": "MiniMax Speech 2.8 HD expressive text-to-speech with pause & emotion tags",
+      "example": {
+        "model": "speech-2.8-hd",
+        "text": "Welcome back! <#0.4#> Let us walk through the release step by step.",
+        "voice_setting": {
+          "voice_id": "English_Trustworthy_Man",
+          "speed": 1,
+          "vol": 1,
+          "pitch": 0
+        },
+        "audio_setting": {
+          "format": "mp3",
+          "sample_rate": 32000,
+          "bitrate": 128000,
+          "channel": 1
+        }
+      }
+    },
+    {
+      "id": "audio-stem-separator",
+      "slug": "vocal-remover",
+      "vendor": "reAPI",
+      "endpoint": "audio",
+      "description": "Vocal Remover API: isolate vocals or instrumental track from any song",
+      "example": {
+        "model": "audio-stem-separator",
+        "audio_url": "https://example.com/song.wav",
+        "stem": "vocals",
+        "encoder_format": "mp3"
+      }
+    },
+    {
+      "id": "asr-1.0",
+      "slug": "minimax-asr-1-0",
+      "vendor": "MiniMax",
+      "endpoint": "transcriptions",
+      "description": "MiniMax ASR 1.0 long-form speech-to-text transcription ($0.187/hour)",
+      "example": {
+        "model": "asr-1.0",
+        "audio_url": "https://example.com/interview.mp3"
+      }
+    },
+    {
+      "id": "humanize",
+      "slug": "humanize",
+      "vendor": "reAPI",
+      "endpoint": "humanize",
+      "description": "AI Humanizer: rewrite drafts into natural human prose",
+      "example": {
+        "model": "humanize",
+        "content": "Replace this with your draft paragraph (at least 50 characters required for validation).",
+        "readability": "University",
+        "purpose": "General Writing"
+      }
+    },
+    {
+      "id": "ai-text-detector",
+      "slug": "ai-text-detector",
+      "vendor": "reAPI",
+      "endpoint": "detect",
+      "description": "AI Text Detector: score AI-generated probability for long-form copy",
+      "example": {
+        "model": "ai-text-detector",
+        "content": "Paste the text passage you want evaluated for AI generation likelihood."
       }
     }
   ]
