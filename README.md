@@ -1,10 +1,10 @@
-# reAPI Agent Skills (100 Open-Source Skills)
+# reAPI Agent Skills (120 Open-Source Skills)
 
 English | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-**100 installable open-source Agent Skills for [`https://api.reapi.ai`](https://reapi.ai)** — built for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, and MCP-compatible agents. Every AI generation, LLM routing, image, video, music, TTS, ASR, and text-utility workflow connects to **134+ live models** with one `REAPI_API_KEY` at **25%–65% below official vendor list prices**.
+**120 installable open-source Agent Skills for [`https://api.reapi.ai`](https://reapi.ai)** — built for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, and MCP-compatible agents. Includes **20 visual creative showcase workflows** (paper-cutout stop-motion films, plush mascot launches, match-cut promos, playable 2D sprite games, narrated HTML decks, high-CTR thumbnails) plus **100 production LLM, media, frontend, SQL, and SEO/GEO skills** — all powered by one `REAPI_API_KEY` at **25%–65% below official vendor list prices**.
 
-- **Interactive Skills Directory**: [reapi.ai/skills](https://reapi.ai/skills) ([Markdown](https://reapi.ai/skills.md))
+- **Interactive Skills Directory & Visual Showcases**: [reapi.ai/skills](https://reapi.ai/skills) ([Markdown](https://reapi.ai/skills.md))
 - **One-line Agent Setup**: [reapi.ai/SKILL.md](https://reapi.ai/SKILL.md)
 - **Live Model Price Comparison**: [reapi.ai/model-prices](https://reapi.ai/model-prices) ([Markdown](https://reapi.ai/model-prices.md))
 - **Gateway**: `https://api.reapi.ai` · **Official MCP Server**: `https://api.reapi.ai/api/mcp`
@@ -14,11 +14,17 @@ English | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한
 ## Quick Install
 
 ```bash
-# Install all 100 skills (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
+# Install all 120 skills (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
 npx skills add reAPIAI/reAPI-skills
 
 # Or install a single skill
-npx skills add reAPIAI/reAPI-skills --skill reapi-claude-router
+npx skills add reAPIAI/reAPI-skills --skill paper-cutout-story-video
+```
+
+### No Terminal Needed (Paste into Any AI Agent)
+
+```text
+Set up https://reapi.ai/SKILL.md: add .env to .gitignore, create .env with REAPI_API_KEY=PASTE_YOUR_KEY_HERE, and check live prices at https://reapi.ai/model-prices.md
 ```
 
 ### Claude Code Plugin Marketplace
@@ -28,33 +34,20 @@ npx skills add reAPIAI/reAPI-skills --skill reapi-claude-router
 /plugin install reapi-skills
 ```
 
-### Paste into Any AI Coding Agent
-
-```text
-Set up https://reapi.ai/SKILL.md
-```
-
-### Configure `REAPI_API_KEY`
-
-Create a prepaid key at [reapi.ai/settings/apikeys](https://reapi.ai/settings/apikeys) (`$1 = 1,000` credits, never expires, zero subscriptions) and export it:
-
-```bash
-export REAPI_API_KEY="rk_live_xxx"
-```
-
 ---
 
-## Full Catalog (100 Skills)
+## Full Catalog (120 Skills)
 
-### Core Gateway & CLI (3)
+### Core Gateway & MCP (4)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
 | [`reapi`](./skills/reapi/SKILL.md) | Root gateway skill with zero-dependency Python CLI (prices, spec, chat, messages, submit, wait) covering all 134+ live models on api.reapi.ai. | `https://api.reapi.ai/v1/*` |
 | [`reapi-mcp-setup`](./skills/reapi-mcp-setup/SKILL.md) | Configure Claude Code, Cursor, Codex CLI, or VS Code to connect to the hosted Streamable HTTP MCP server at https://api.reapi.ai/api/mcp with Bearer auth. | `POST /api/mcp` |
 | [`reapi-batch-runner`](./skills/reapi-batch-runner/SKILL.md) | Submit, throttle, poll, and archive multi-item image, video, audio, or text batches on https://api.reapi.ai with idempotency keys and budget caps. | `POST /v1/*/generations` |
+| [`no-terminal-reapi-setup`](./skills/no-terminal-reapi-setup/SKILL.md) | Paste one plain-English prompt into Claude Code, Cursor, Codex, or Antigravity to safely create .env, guard .gitignore, and verify live api.reapi.ai access without touching terminal commands. | `https://api.reapi.ai/v1/*` |
 
-### LLM & AI Engineering (15)
+### LLMs, Routing & Agent Frameworks (15)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -74,7 +67,7 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`mcp-server-builder`](./skills/mcp-server-builder/SKILL.md) | Design, build, validate, and publish production Streamable HTTP or stdio MCP servers with clean JSON Schemas, auth headers, and Official MCP Registry server.json. | `Streamable HTTP / stdio` |
 | [`multi-agent-orchestration`](./skills/multi-agent-orchestration/SKILL.md) | Split complex engineering, audit, or research tasks into isolated parallel subagent slices with explicit ownership, contracts, and merge verification. | `POST /v1/messages` |
 
-### Video & Motion (14)
+### Video & Motion AI (21)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -92,8 +85,15 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`cinematic-light-leak`](./skills/cinematic-light-leak/SKILL.md) | Apply subtle editorial color grades, film grain, and warm light-leak transitions with FFmpeg or CSS overlays to elevate AI-generated clips from api.reapi.ai. | `Local FFmpeg` |
 | [`product-demo-video`](./skills/product-demo-video/SKILL.md) | Orchestrate an end-to-end 60–180s SaaS demo video: script, MiniMax Speech 2.8 voiceover, Suno V6.1 BGM, screen captures, and Seedance 2.6 opener via api.reapi.ai. | `POST /v1/videos/generations` |
 | [`social-ad-video-remaker`](./skills/social-ad-video-remaker/SKILL.md) | Deconstruct a winning ad structure into 3 fresh hook/angle variants and generate vertical 9:16 video assets + voiceovers on https://api.reapi.ai. | `POST /v1/videos/generations` |
+| [`paper-cutout-story-video`](./skills/paper-cutout-story-video/SKILL.md) | Turn a short story, feature pitch, or brand origin into a tactile multi-layer craft-paper stop-motion video with synced voiceover and indie acoustic BGM on api.reapi.ai. | `POST /v1/videos/generations` |
+| [`plush-mascot-launch-video`](./skills/plush-mascot-launch-video/SKILL.md) | Transform any product concept or logo into a charming felt-plush or claymation character cast for viral social launch clips using Nano Banana 3 and Kling 4.5 / Veo 3.1 on api.reapi.ai. | `POST /v1/videos/generations` |
+| [`match-cut-product-launch`](./skills/match-cut-product-launch/SKILL.md) | Direct a tight, high-energy Apple-style match-cut product launch film locking geometric transition shapes across 6–8 rapid beats synced to Suno V6.1 downbeats. | `POST /v1/videos/generations` |
+| [`app-promo-3d-showcase`](./skills/app-promo-3d-showcase/SKILL.md) | Turn real SaaS or mobile app screenshots into a tactile 3D floating-device desk showcase combining HTML/GSAP motion frames, Seedance 2.6 macro cutaways, and studio TTS. | `POST /v1/videos/generations` |
+| [`retro-cinema-music-video`](./skills/retro-cinema-music-video/SKILL.md) | Produce a stylized 35mm / Hong Kong cinema-inspired music video end to end: generate the track on Suno V6.1, align word timestamps with MiniMax ASR 1.0, and pair with atmospheric Veo 3.1 / Seedance 2.6 scenes. | `POST /v1/audio/generations` |
+| [`kinetic-word-by-word-film`](./skills/kinetic-word-by-word-film/SKILL.md) | Build high-retention spoken-word kinetic typography videos synced to exact MiniMax Speech 2.8 + ASR 1.0 word timings, rendered deterministically at 1080p60 with editorial paper motion. | `POST /v1/audio/generations` |
+| [`sticker-pop-social-reel`](./skills/sticker-pop-social-reel/SKILL.md) | Create energetic 9:16 vertical social reels where glossy die-cut transparent PNG stickers pop onto real product screen recordings with spring physics and upbeat Suno hooks. | `POST /v1/images/generations` |
 
-### Image & Visual Design (12)
+### Image & Visual Design (17)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -109,8 +109,13 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`isometric-diagram-art`](./skills/isometric-diagram-art/SKILL.md) | Generate clean isometric architecture tiles, modular hardware dioramas, and transparent illustration cards via Nano Banana 3 and FLUX 3.1 on https://api.reapi.ai. | `POST /v1/images/generations` |
 | [`thumbnail-ctr-studio`](./skills/thumbnail-ctr-studio/SKILL.md) | Design high-contrast 16:9 YouTube thumbnails and blog hero covers combining focused visual metaphors from api.reapi.ai with bold, mobile-legible composition. | `POST /v1/images/generations` |
 | [`photo-color-grading`](./skills/photo-color-grading/SKILL.md) | Match color temperature, tonal curve, and studio polish across mixed product/team photos using image editing on api.reapi.ai plus deterministic ImageMagick LUT passes. | `POST /v1/images/generations` |
+| [`youtube-creator-thumbnail`](./skills/youtube-creator-thumbnail/SKILL.md) | Craft thumb-stopping 16:9 tech & creator YouTube thumbnails following the 3-element focal rule, strong figure-ground separation, and 160px mobile legibility checks on api.reapi.ai. | `POST /v1/images/generations` |
+| [`editorial-og-card-art`](./skills/editorial-og-card-art/SKILL.md) | Create warm, friendly flat-editorial and geometric-pastel OpenGraph share cards (1200x630) with custom api.reapi.ai spot illustrations that make X/Slack/Discord links stand out. | `POST /v1/images/generations` |
+| [`visual-knowledge-map`](./skills/visual-knowledge-map/SKILL.md) | Distill dense essays, system architectures, or research papers into crisp high-resolution visual trace maps and editorial infographic posters combining Claude 5.6 synthesis + 4K api.reapi.ai art. | `POST /v1/images/generations` |
+| [`stylized-avatar-studio`](./skills/stylized-avatar-studio/SKILL.md) | Generate cohesive sets of 6–12 stylized avatars, dot-matrix / ceramic / risograph portraits, or brand mascots with locked lighting, framing, and transparent PNGs on api.reapi.ai. | `POST /v1/images/generations` |
+| [`editorial-photo-series`](./skills/editorial-photo-series/SKILL.md) | Art-direct a cohesive 4–8 frame editorial photography series (locked 35mm/85mm lens, natural light temperature, wardrobe, and color grade) using FLUX 3.1 Image and Seedream 5.5 on api.reapi.ai. | `POST /v1/images/generations` |
 
-### Audio & Music (8)
+### Audio, Music & Speech (8)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -123,7 +128,7 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`multilingual-dubbing-prep`](./skills/multilingual-dubbing-prep/SKILL.md) | Transcribe source narration (`asr-1.0`), adapt scripts to match exact slot durations in target languages (`claude-sonnet-5-6`), and synthesize localized TTS (`speech-2.8-hd`) on api.reapi.ai. | `POST /v1/audio/generations` |
 | [`voice-cleanup-pipeline`](./skills/voice-cleanup-pipeline/SKILL.md) | Separate vocals (`audio-stem-separator`), clean noisy dialogue (`audio-voice-clean`), split drums/bass/vocals (`audio-multistem`), or extract backing music via api.reapi.ai. | `POST /v1/audio/generations` |
 
-### Frontend, UI & Motion Dev (14)
+### Frontend, Motion & UI Engineering (19)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -141,8 +146,13 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`responsive-design-audit`](./skills/responsive-design-audit/SKILL.md) | Systematically test and fix mobile (375px), tablet (768px), laptop (1280px), and desktop (1440px) breakpoints for tap targets, overflow, and fold density. | `Local Frontend` |
 | [`design-tokens-extractor`](./skills/design-tokens-extractor/SKILL.md) | Identify repeated UI patterns across pages, extract minimal composable primitives, and document shared color/type/spacing tokens in DESIGN.md. | `Local Frontend` |
 | [`landing-page-conversion-ui`](./skills/landing-page-conversion-ui/SKILL.md) | Structure high-converting developer product and tool pages: concrete above-the-fold proof, live pricing/curl snippet, honest comparison table, and clear CTA. | `Local Frontend` |
+| [`playable-2d-sprite-game`](./skills/playable-2d-sprite-game/SKILL.md) | Generate transparent 2D game sprites, tilemaps, and parallax skies via Nano Banana 3, add chiptune/ambient BGM via Suno V6.1, and ship a playable 60fps HTML5 Canvas game in one pass. | `POST /v1/images/generations` |
+| [`interactive-character-stage`](./skills/interactive-character-stage/SKILL.md) | Build a lively interactive web character stage with layered transparent character art, multi-expression states, pointer-tracking parallax, and MiniMax Speech 2.8 voice lines on api.reapi.ai. | `POST /v1/images/generations` |
+| [`editorial-saas-landing-kit`](./skills/editorial-saas-landing-kit/SKILL.md) | Build distinctive, museum-grade SaaS landing pages (Mint Noir dark editorial or Warm Archival Paper light editorial) paired with custom art-directed api.reapi.ai hero visuals. | `POST /v1/images/generations` |
+| [`interactive-3d-card-showcase`](./skills/interactive-3d-card-showcase/SKILL.md) | Build tactile 3D tilting collector cards, holographic glass specular sheen, and flip-reveal product galleries powered by GPU CSS transforms and studio renders from api.reapi.ai. | `Local Code / React` |
+| [`developer-portfolio-craft`](./skills/developer-portfolio-craft/SKILL.md) | Build a quiet, print-inspired developer or design-engineer portfolio structured like architectural fieldnotes with monospace metadata rails, interactive demos, and bespoke photography. | `Local Code / Next.js` |
 
-### Software Engineering & Data (18)
+### Software Engineering, Data & DevOps (18)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -165,7 +175,7 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`mermaid-diagram-studio`](./skills/mermaid-diagram-studio/SKILL.md) | Author syntax-verified Mermaid flowcharts, sequence diagrams, state machines, and ERDs for GitHub READMEs, technical specs, and blog posts. | `Local Markdown` |
 | [`spreadsheet-and-chart-builder`](./skills/spreadsheet-and-chart-builder/SKILL.md) | Build formula-driven `.xlsx` cost models and publication-grade matplotlib/SVG comparison charts (e.g., live API pricing benchmarks from /model-prices.md). | `Local Python` |
 
-### SEO, Content & Growth (16)
+### Content, SEO, GEO & Product Strategy (18)
 
 | Skill | Summary | Interface |
 | --- | --- | --- |
@@ -185,6 +195,8 @@ export REAPI_API_KEY="rk_live_xxx"
 | [`marketing-psychology-cro`](./skills/marketing-psychology-cro/SKILL.md) | Audit developer signup, pricing, and checkout funnels for cognitive friction, unanswered trust objections, and weak activation steps. | `Local Audit` |
 | [`launch-copy-and-positioning`](./skills/launch-copy-and-positioning/SKILL.md) | Draft authentic, channel-native launch posts for Hacker News (Show HN), X threads, Reddit technical communities, and Product Hunt with zero spammy fluff. | `Local Doc` |
 | [`meeting-notes-and-briefs`](./skills/meeting-notes-and-briefs/SKILL.md) | Turn raw transcripts (from MiniMax ASR 1.0 on api.reapi.ai) or rough call notes into crisp decisions, owned action items, open risks, and follow-up briefs. | `POST /v1/audio/transcriptions` |
+| [`narrated-report-deck`](./skills/narrated-report-deck/SKILL.md) | Transform a memo, quarterly report, or research paper into a keyboard-navigable 16:9 HTML slide deck with custom api.reapi.ai editorial illustrations and optional MiniMax Speech 2.8 narration. | `POST /v1/messages` |
+| [`editorial-pitch-deck`](./skills/editorial-pitch-deck/SKILL.md) | Author a sharp 10–12 slide founder pitch deck in crisp 16:9 HTML/CSS with verified market/unit-economics tables, bold marker-highlight callouts, and bespoke api.reapi.ai visuals. | `POST /v1/messages` |
 
 ## License
 

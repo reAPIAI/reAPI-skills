@@ -5,15 +5,15 @@
     "email": "support@reapi.ai"
   },
   "metadata": {
-    "description": "100 open-source Agent Skills for Claude Code, Cursor, Codex, Gemini CLI, and Antigravity powered by https://api.reapi.ai across LLM, video, image, audio, frontend, engineering, and SEO workflows.",
-    "version": "2.1.0"
+    "description": "120 open-source Agent Skills for Claude Code, Cursor, Codex, Gemini CLI, and Antigravity powered by https://api.reapi.ai across LLM, creative video, image, audio, playable web, decks, engineering, and SEO workflows.",
+    "version": "2.2.0"
   },
   "plugins": [
     {
       "name": "reapi-skills",
-      "description": "100 production Agent Skills covering api.reapi.ai (134+ live LLM, video, image, music, TTS, ASR models) plus frontend, engineering, SQL, and SEO/GEO workflows.",
+      "description": "120 production & creative showcase Agent Skills covering api.reapi.ai (134+ live LLM, video, image, music, TTS, ASR models) plus stop-motion films, 2D games, narrated decks, frontend, SQL, and SEO/GEO workflows.",
       "source": "./",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "author": {
         "name": "reAPI Team",
         "email": "support@reapi.ai"
@@ -138,7 +138,27 @@
         "./skills/lean-canvas-strategist",
         "./skills/marketing-psychology-cro",
         "./skills/launch-copy-and-positioning",
-        "./skills/meeting-notes-and-briefs"
+        "./skills/meeting-notes-and-briefs",
+        "./skills/no-terminal-reapi-setup",
+        "./skills/paper-cutout-story-video",
+        "./skills/plush-mascot-launch-video",
+        "./skills/match-cut-product-launch",
+        "./skills/app-promo-3d-showcase",
+        "./skills/retro-cinema-music-video",
+        "./skills/kinetic-word-by-word-film",
+        "./skills/sticker-pop-social-reel",
+        "./skills/youtube-creator-thumbnail",
+        "./skills/editorial-og-card-art",
+        "./skills/visual-knowledge-map",
+        "./skills/stylized-avatar-studio",
+        "./skills/editorial-photo-series",
+        "./skills/playable-2d-sprite-game",
+        "./skills/interactive-character-stage",
+        "./skills/editorial-saas-landing-kit",
+        "./skills/interactive-3d-card-showcase",
+        "./skills/developer-portfolio-craft",
+        "./skills/narrated-report-deck",
+        "./skills/editorial-pitch-deck"
       ]
     }
   ]
