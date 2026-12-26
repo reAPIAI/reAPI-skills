@@ -1,48 +1,42 @@
-# reAPI Agent Skills
+# reAPI Agent Skills (100 Open-Source Skills)
 
 English | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md)
 
-**15 installable open-source Agent Skills for [`https://api.reapi.ai`](https://reapi.ai)** — give Claude Code, Cursor, Codex, Gemini CLI, Antigravity, and MCP-compatible agents one API key for **134+ live models** across LLMs, image generation, video generation, audio/music, and speech-to-text at **25%–65% below official vendor list prices**.
+**100 installable open-source Agent Skills for [`https://api.reapi.ai`](https://reapi.ai)** — built for Claude Code, Cursor, Codex, Gemini CLI, Antigravity, and MCP-compatible agents. Every AI generation, LLM routing, image, video, music, TTS, ASR, and text-utility workflow connects to **134+ live models** with one `REAPI_API_KEY` at **25%–65% below official vendor list prices**.
 
-- **Live price comparison & calculator**: [reapi.ai/model-prices](https://reapi.ai/model-prices) ([Markdown](https://reapi.ai/model-prices.md))
-- **Skills directory & one-line setup**: [reapi.ai/skills](https://reapi.ai/skills) · [reapi.ai/SKILL.md](https://reapi.ai/SKILL.md)
-- **Gateway base URL**: `https://api.reapi.ai` · **MCP Server**: `https://api.reapi.ai/api/mcp` · **OpenAPI**: [openapi.json](https://api.reapi.ai/openapi.json)
+- **Interactive Skills Directory**: [reapi.ai/skills](https://reapi.ai/skills) ([Markdown](https://reapi.ai/skills.md))
+- **One-line Agent Setup**: [reapi.ai/SKILL.md](https://reapi.ai/SKILL.md)
+- **Live Model Price Comparison**: [reapi.ai/model-prices](https://reapi.ai/model-prices) ([Markdown](https://reapi.ai/model-prices.md))
+- **Gateway**: `https://api.reapi.ai` · **Official MCP Server**: `https://api.reapi.ai/api/mcp`
 
 ---
 
 ## Quick Install
 
-### Option 1 — `npx skills` (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
-
 ```bash
+# Install all 100 skills (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
 npx skills add reAPIAI/reAPI-skills
+
+# Or install a single skill
+npx skills add reAPIAI/reAPI-skills --skill reapi-claude-router
 ```
 
-Or install a single workflow skill:
-
-```bash
-npx skills add reAPIAI/reAPI-skills --skill reapi-video-gen
-```
-
-### Option 2 — Claude Code Plugin Marketplace
+### Claude Code Plugin Marketplace
 
 ```bash
 /plugin marketplace add https://github.com/reAPIAI/reAPI-skills.git
 /plugin install reapi-skills
 ```
 
-### Option 3 — Paste into Any AI Coding Agent
-
-Paste into your agent chat:
+### Paste into Any AI Coding Agent
 
 ```text
 Set up https://reapi.ai/SKILL.md
 ```
 
-### Configure Your Key
+### Configure `REAPI_API_KEY`
 
-1. Create a key at [reapi.ai/settings/apikeys](https://reapi.ai/settings/apikeys) (`$1 = 1,000` prepaid credits; credits never expire, zero subscriptions).
-2. Export it in your shell:
+Create a prepaid key at [reapi.ai/settings/apikeys](https://reapi.ai/settings/apikeys) (`$1 = 1,000` credits, never expires, zero subscriptions) and export it:
 
 ```bash
 export REAPI_API_KEY="rk_live_xxx"
@@ -50,75 +44,147 @@ export REAPI_API_KEY="rk_live_xxx"
 
 ---
 
-## Included Skills (15)
+## Full Catalog (100 Skills)
 
-### Core Gateway & CLI (1)
+### Core Gateway & CLI (3)
 
-| Skill | What It Does | Gateway Endpoints |
+| Skill | Summary | Interface |
 | --- | --- | --- |
-| [`reapi`](./skills/reapi/SKILL.md) | Unified gateway skill + zero-dependency Python CLI (`prices`, `spec`, `chat`, `messages`, `submit`, `wait`) | All `/v1/*` + `/api/mcp` |
+| [`reapi`](./skills/reapi/SKILL.md) | Root gateway skill with zero-dependency Python CLI (prices, spec, chat, messages, submit, wait) covering all 134+ live models on api.reapi.ai. | `https://api.reapi.ai/v1/*` |
+| [`reapi-mcp-setup`](./skills/reapi-mcp-setup/SKILL.md) | Configure Claude Code, Cursor, Codex CLI, or VS Code to connect to the hosted Streamable HTTP MCP server at https://api.reapi.ai/api/mcp with Bearer auth. | `POST /api/mcp` |
+| [`reapi-batch-runner`](./skills/reapi-batch-runner/SKILL.md) | Submit, throttle, poll, and archive multi-item image, video, audio, or text batches on https://api.reapi.ai with idempotency keys and budget caps. | `POST /v1/*/generations` |
 
-### LLM Routing, Benchmarks & Cost Control (3)
+### LLM & AI Engineering (15)
 
-| Skill | What It Does | Key Models |
+| Skill | Summary | Interface |
 | --- | --- | --- |
-| [`reapi-claude-router`](./skills/reapi-claude-router/SKILL.md) | Route Claude Code, Anthropic SDK, or Cursor via native `/v1/messages` at 60% off official list rates | `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-haiku-5-5`, `claude-fable-5-2` |
-| [`reapi-llm-arena`](./skills/reapi-llm-arena/SKILL.md) | Side-by-side multi-model prompt benchmark with wall-clock latency, tokens, and USD cost | `claude-opus-5-6`, `gpt-6.3-astra`, `gemini-helium`, `deepseek-v4.1-flash-1214`, `MiniMax-M4` |
-| [`reapi-prompt-cost-audit`](./skills/reapi-prompt-cost-audit/SKILL.md) | Live monthly LLM cost calculator & prompt-cache break-even audit (zero API spend) | All 39+ live LLMs via `/model-prices.md` |
+| [`reapi-claude-router`](./skills/reapi-claude-router/SKILL.md) | Configure Claude Code, Anthropic SDK, Cursor, or OpenAI clients to route Claude Opus/Sonnet 5.6 & Haiku 5.5 via /v1/messages at 60% below Anthropic list rates. | `POST /v1/messages` |
+| [`reapi-llm-arena`](./skills/reapi-llm-arena/SKILL.md) | Run identical prompts across Claude Opus 5.6, GPT-6.3 Astra, Gemini Helium, DeepSeek V4.1 Flash, and MiniMax M4 with real wall-clock latency, tokens, and USD spend. | `POST /v1/chat/completions` |
+| [`reapi-prompt-cost-audit`](./skills/reapi-prompt-cost-audit/SKILL.md) | Zero-spend cost audit powered by live /model-prices.md rates: monthly bills, official-vs-reAPI savings, prompt-cache break-even math, and tiered model routing. | `GET /model-prices.md` |
+| [`gemini-api-workflows`](./skills/gemini-api-workflows/SKILL.md) | Call Google Gemini Helium, Gemini 4 Neon, Hydrogen, Carbon, and Argon via https://api.reapi.ai at 50% below official list rates using OpenAI or native generateContent formats. | `POST /v1/chat/completions` |
+| [`openai-responses-migration`](./skills/openai-responses-migration/SKILL.md) | Migrate existing OpenAI SDK apps to GPT-6.3 Astra, GPT-6.2 Sol, and GPT-6.1 Terra on https://api.reapi.ai/v1 at 25% below OpenAI list prices. | `POST /v1/chat/completions` |
+| [`prompt-caching-optimizer`](./skills/prompt-caching-optimizer/SKILL.md) | Restructure system prompts, tool schemas, and RAG context prefixes to maximize prompt-cache read hits ($0.04-$0.08/1M on Claude 5.6 via api.reapi.ai). | `POST /v1/messages` |
+| [`structured-output-schemas`](./skills/structured-output-schemas/SKILL.md) | Design bulletproof JSON Schemas, Zod/Pydantic validators, and retry-free extraction prompts for LLMs routed through https://api.reapi.ai. | `POST /v1/chat/completions` |
+| [`agentic-eval-harness`](./skills/agentic-eval-harness/SKILL.md) | Build deterministic evaluation suites (code graders, rubric judges, latency & cost tracking) to test prompts and model upgrades across api.reapi.ai. | `POST /v1/chat/completions` |
+| [`rag-hybrid-search`](./skills/rag-hybrid-search/SKILL.md) | Design BM25 + dense vector hybrid retrieval with Reciprocal Rank Fusion (RRF), chunking hygiene, and citation-grounded generation on api.reapi.ai. | `POST /v1/chat/completions` |
+| [`langchain-architecture`](./skills/langchain-architecture/SKILL.md) | Structure reliable LangChain / LangGraph stateful workflows using https://api.reapi.ai/v1 as the unified LLM backend with bounded retries and checkpointing. | `POST /v1/chat/completions` |
+| [`vector-index-tuning`](./skills/vector-index-tuning/SKILL.md) | Tune HNSW (`m`, `ef_construction`, `ef_search`), IVFFlat lists, quantization, and pre-filtering for low-latency high-recall vector search. | `Local / SQL` |
+| [`claude-md-architect`](./skills/claude-md-architect/SKILL.md) | Audit and tighten project CLAUDE.md / AGENTS.md files so coding agents load exact build/test commands, invariants, and boundaries without context bloat. | `Local Repo` |
+| [`claude-automation-audit`](./skills/claude-automation-audit/SKILL.md) | Inspect a codebase and recommend high-ROI Skills, MCP servers, slash commands, and deterministic post-edit hooks tailored to the team's stack. | `Local Repo` |
+| [`mcp-server-builder`](./skills/mcp-server-builder/SKILL.md) | Design, build, validate, and publish production Streamable HTTP or stdio MCP servers with clean JSON Schemas, auth headers, and Official MCP Registry server.json. | `Streamable HTTP / stdio` |
+| [`multi-agent-orchestration`](./skills/multi-agent-orchestration/SKILL.md) | Split complex engineering, audit, or research tasks into isolated parallel subagent slices with explicit ownership, contracts, and merge verification. | `POST /v1/messages` |
 
-### Video Generation & Post-Processing (4)
+### Video & Motion (14)
 
-| Skill | What It Does | Key Models |
+| Skill | Summary | Interface |
 | --- | --- | --- |
-| [`reapi-video-gen`](./skills/reapi-video-gen/SKILL.md) | Cinematic text-to-video, image-to-video, and motion-transfer director workflow | `seedance-2-6`, `kling-4-5-preview`, `veo3.1-quality`, `kling-v3-motion-control` |
-| [`reapi-product-spin-video`](./skills/reapi-product-spin-video/SKILL.md) | Turn one product photo into a clean studio packshot and 360° turntable showcase video | `nano-banana-3` + `kling-4-5-preview` / `seedance-2-6` |
-| [`reapi-video-upscaler`](./skills/reapi-video-upscaler/SKILL.md) | 2x/4x neural video super-resolution & restoration | `topaz-video-upscaler`, `enhance-video-1.0` |
-| [`reapi-video-bg-remover`](./skills/reapi-video-bg-remover/SKILL.md) | Transparent alpha-channel WebM/VP9 video matting or solid backdrop swap | `video-background-remover` |
+| [`reapi-video-gen`](./skills/reapi-video-gen/SKILL.md) | Text-to-video, image-to-video, and motion-transfer workflow choosing between Seedance 2.6, Kling 4.5 Preview, Veo 3.1, and Kling Motion Control with live spend checks. | `POST /v1/videos/generations` |
+| [`reapi-product-spin-video`](./skills/reapi-product-spin-video/SKILL.md) | Two-stage e-commerce pipeline: turn one product photo into a clean studio packshot and a smooth 360-degree turntable showcase clip. | `POST /v1/videos/generations` |
+| [`reapi-video-upscaler`](./skills/reapi-video-upscaler/SKILL.md) | Upscale 480p/720p/1080p clips to crisp HD or 4K with Topaz Video Upscaler or Enhance Video 1.0, including duration cost confirmation and safe polling. | `POST /v1/videos/generations` |
+| [`reapi-video-bg-remover`](./skills/reapi-video-bg-remover/SKILL.md) | Extract alpha-channel WebM/VP9 transparent cutouts or replace backdrops for talking-head overlays and web compositing. | `POST /v1/videos/generations` |
+| [`video-storyboard-director`](./skills/video-storyboard-director/SKILL.md) | Break a 15–60s video concept into shot-by-shot prompts, camera moves, durations, and per-shot cost estimates ready for Seedance 2.6, Kling 4.5, or Veo 3.1 on api.reapi.ai. | `POST /v1/videos/generations` |
+| [`short-form-video-scripts`](./skills/short-form-video-scripts/SKILL.md) | Write 30–60s vertical scripts (TikTok, Reels, YouTube Shorts) paired with timed visual B-roll prompts for Seedance 2.6 / Kling 4.5 and voiceover timing for MiniMax Speech 2.8. | `POST /v1/videos/generations` |
+| [`captions-and-subtitles`](./skills/captions-and-subtitles/SKILL.md) | Transcribe video/audio via MiniMax ASR 1.0 on https://api.reapi.ai/v1/audio/transcriptions, generate clean SRT/ASS files, and burn readable captions with FFmpeg. | `POST /v1/audio/transcriptions` |
+| [`html-video-production`](./skills/html-video-production/SKILL.md) | Compose deterministic 1080p60 motion-graphic videos from HTML/CSS/GSAP + AI B-roll from api.reapi.ai, synced with MiniMax Speech 2.8 voiceover and Suno V6.1 BGM. | `POST /v1/videos/generations` |
+| [`manim-math-animator`](./skills/manim-math-animator/SKILL.md) | Author clean Manim Python scenes for algorithms, system diagrams, pricing charts, and math explainers, optionally paired with MiniMax Speech 2.8 narration on api.reapi.ai. | `Local Python + /v1/audio/generations` |
+| [`video-motion-transfer`](./skills/video-motion-transfer/SKILL.md) | Transfer motion choreography from a reference video onto a target subject image using kling-v3-motion-control on https://api.reapi.ai/v1/videos/generations. | `POST /v1/videos/generations` |
+| [`glitch-title-motion`](./skills/glitch-title-motion/SKILL.md) | Create deterministic CSS/GSAP/Canvas chromatic-aberration and scanline title stings for tech videos and developer reels, rendered cleanly to MP4 or transparent WebM. | `Local Render` |
+| [`cinematic-light-leak`](./skills/cinematic-light-leak/SKILL.md) | Apply subtle editorial color grades, film grain, and warm light-leak transitions with FFmpeg or CSS overlays to elevate AI-generated clips from api.reapi.ai. | `Local FFmpeg` |
+| [`product-demo-video`](./skills/product-demo-video/SKILL.md) | Orchestrate an end-to-end 60–180s SaaS demo video: script, MiniMax Speech 2.8 voiceover, Suno V6.1 BGM, screen captures, and Seedance 2.6 opener via api.reapi.ai. | `POST /v1/videos/generations` |
+| [`social-ad-video-remaker`](./skills/social-ad-video-remaker/SKILL.md) | Deconstruct a winning ad structure into 3 fresh hook/angle variants and generate vertical 9:16 video assets + voiceovers on https://api.reapi.ai. | `POST /v1/videos/generations` |
 
-### Image Generation & Visual Production (4)
+### Image & Visual Design (12)
 
-| Skill | What It Does | Key Models |
+| Skill | Summary | Interface |
 | --- | --- | --- |
-| [`reapi-image-gen`](./skills/reapi-image-gen/SKILL.md) | Choose the optimal image model by transparency, text fidelity, realism, and unit price | `nano-banana-3`, `gpt-image-2.6-flare-official`, `doubao-seedream-5-5`, `flux-3.1-image`, `muse-image-2` |
-| [`reapi-web-assets`](./skills/reapi-web-assets/SKILL.md) | Generate palette-matched landing page heroes, OG covers, and transparent PNG UI objects | `nano-banana-3`, `doubao-seedream-5-5`, `flux-3.1-image` |
-| [`reapi-ecommerce-packshot`](./skills/reapi-ecommerce-packshot/SKILL.md) | 3-asset e-commerce catalog kit: transparent cutout, studio packshot, and lifestyle scene | `nano-banana-3`, `kling-image-4-0`, `doubao-seedream-5-5` |
-| [`reapi-photo-restore`](./skills/reapi-photo-restore/SKILL.md) | Restore faded/damaged vintage photos and optionally animate subtle living portraits | `gpt-image-2.6-flare-official` + `seedance-2-6` |
+| [`reapi-image-gen`](./skills/reapi-image-gen/SKILL.md) | Pick the optimal image model by transparency, typography, realism, and per-image rate across Nano Banana 3, GPT Image 2.6, Seedream 5.5, FLUX 3.1, and Muse Image 2. | `POST /v1/images/generations` |
+| [`reapi-web-assets`](./skills/reapi-web-assets/SKILL.md) | Read CSS/design tokens first, generate palette-matched 16:9 hero visuals and transparent UI cutouts via api.reapi.ai, and convert to local WebP. | `POST /v1/images/generations` |
+| [`reapi-ecommerce-packshot`](./skills/reapi-ecommerce-packshot/SKILL.md) | Produce a marketplace-ready 3-asset set: 2K transparent cutout, clean studio white/stone packshot, and realistic lifestyle scene. | `POST /v1/images/generations` |
+| [`reapi-photo-restore`](./skills/reapi-photo-restore/SKILL.md) | Restore faded, scratched, or low-res photographs while preserving facial identity, then optionally animate subtle natural motion. | `POST /v1/images/generations` |
+| [`imagemagick-batch-ops`](./skills/imagemagick-batch-ops/SKILL.md) | Resize, crop, strip metadata, generate responsive srcset variants, and compress PNG/JPG outputs from api.reapi.ai into fast production WebP/AVIF assets. | `Local CLI + /v1/images/generations` |
+| [`og-card-generator`](./skills/og-card-generator/SKILL.md) | Design crisp 1200x630 OpenGraph and Twitter/X cards combining clean editorial typography with custom backgrounds generated via api.reapi.ai. | `POST /v1/images/generations` |
+| [`brand-kit-visuals`](./skills/brand-kit-visuals/SKILL.md) | Build cohesive visual identity boards, ceramic/glass product hero renders, and art-directed brand imagery using FLUX 3.1, Seedream 5.5, and Nano Banana 3 on api.reapi.ai. | `POST /v1/images/generations` |
+| [`ui-mockup-prototyper`](./skills/ui-mockup-prototyper/SKILL.md) | Generate section-by-section UI design references and device mockups via GPT Image 2.6 and Seedream 5.5 on https://api.reapi.ai before writing frontend code. | `POST /v1/images/generations` |
+| [`icon-and-svg-curator`](./skills/icon-and-svg-curator/SKILL.md) | Source crisp vector brand logos (thesvg.org first), audit inline SVGs for viewBox/accessibility hygiene, and eliminate generic AI sparkle placeholder icons. | `Local Code / Vector` |
+| [`isometric-diagram-art`](./skills/isometric-diagram-art/SKILL.md) | Generate clean isometric architecture tiles, modular hardware dioramas, and transparent illustration cards via Nano Banana 3 and FLUX 3.1 on https://api.reapi.ai. | `POST /v1/images/generations` |
+| [`thumbnail-ctr-studio`](./skills/thumbnail-ctr-studio/SKILL.md) | Design high-contrast 16:9 YouTube thumbnails and blog hero covers combining focused visual metaphors from api.reapi.ai with bold, mobile-legible composition. | `POST /v1/images/generations` |
+| [`photo-color-grading`](./skills/photo-color-grading/SKILL.md) | Match color temperature, tonal curve, and studio polish across mixed product/team photos using image editing on api.reapi.ai plus deterministic ImageMagick LUT passes. | `POST /v1/images/generations` |
 
-### Audio, Music & Speech (3)
+### Audio & Music (8)
 
-| Skill | What It Does | Key Models |
+| Skill | Summary | Interface |
 | --- | --- | --- |
-| [`reapi-suno-music`](./skills/reapi-suno-music/SKILL.md) | Generate full vocal tracks, instrumental BGM, and custom-lyric songs | `suno-music` (`V6_1`), `mureka-v9-song` |
-| [`reapi-voiceover-tts`](./skills/reapi-voiceover-tts/SKILL.md) | Expressive narration & demo voiceovers with pause tags (`<#0.5#>`) and speed control | `speech-2.8-hd` |
-| [`reapi-audio-stems-asr`](./skills/reapi-audio-stems-asr/SKILL.md) | Long-form ASR transcription ($0.187/hr), vocal removal, voice cleaning, and multistem split | `asr-1.0`, `audio-stem-separator`, `audio-voice-clean`, `audio-multistem` |
+| [`reapi-suno-music`](./skills/reapi-suno-music/SKILL.md) | Generate full vocal tracks, instrumental video BGM, jingles, covers, and custom-lyric songs in MP3, WAV, or FLAC. | `POST /v1/audio/generations` |
+| [`reapi-voiceover-tts`](./skills/reapi-voiceover-tts/SKILL.md) | Synthesize expressive narration and demo voiceovers with inline pause markers (<#0.5#>), speed, pitch, and MP3 bitrate controls. | `POST /v1/audio/generations` |
+| [`reapi-audio-stems-asr`](./skills/reapi-audio-stems-asr/SKILL.md) | Transcribe long-form audio with MiniMax ASR 1.0 ($0.187/hr) or isolate vocals, clean noisy dialogue, and split multistem tracks. | `POST /v1/audio/transcriptions` |
+| [`music-prompt-architect`](./skills/music-prompt-architect/SKILL.md) | Craft structured genre, instrumentation, BPM, vocal timbre, and `[Verse]/[Chorus]` lyric prompts tailored for Suno V6.1 and Mureka V9 on https://api.reapi.ai/v1/audio/generations. | `POST /v1/audio/generations` |
+| [`podcast-post-production`](./skills/podcast-post-production/SKILL.md) | Denoise speech (`audio-voice-clean`), transcribe episodes (`asr-1.0`, $0.187/hr), and generate timestamped chapters & show notes with Claude Sonnet 5.6 on https://api.reapi.ai. | `POST /v1/audio/transcriptions` |
+| [`video-bgm-scoring`](./skills/video-bgm-scoring/SKILL.md) | Generate voiceover-friendly instrumental BGM via Suno V6.1 on api.reapi.ai and apply FFmpeg spectral/sidechain ducking so narration always cuts through. | `POST /v1/audio/generations` |
+| [`multilingual-dubbing-prep`](./skills/multilingual-dubbing-prep/SKILL.md) | Transcribe source narration (`asr-1.0`), adapt scripts to match exact slot durations in target languages (`claude-sonnet-5-6`), and synthesize localized TTS (`speech-2.8-hd`) on api.reapi.ai. | `POST /v1/audio/generations` |
+| [`voice-cleanup-pipeline`](./skills/voice-cleanup-pipeline/SKILL.md) | Separate vocals (`audio-stem-separator`), clean noisy dialogue (`audio-voice-clean`), split drums/bass/vocals (`audio-multistem`), or extract backing music via api.reapi.ai. | `POST /v1/audio/generations` |
 
----
+### Frontend, UI & Motion Dev (14)
 
-## Bundled Python CLI Quickstart
+| Skill | Summary | Interface |
+| --- | --- | --- |
+| [`tailwind-design-system`](./skills/tailwind-design-system/SKILL.md) | Structure semantic CSS custom properties, typography scales, surface elevation, and Tailwind v4 `@theme` tokens with consistent light/dark parity. | `Local Frontend` |
+| [`design-engineering-polish`](./skills/design-engineering-polish/SKILL.md) | Audit spacing rhythm, optical alignment, focus rings, hover states, and visual density to eliminate generic AI-template aesthetics. | `Local Frontend` |
+| [`accessibility-wcag-audit`](./skills/accessibility-wcag-audit/SKILL.md) | Audit interactive web pages for keyboard navigation, semantic landmarks, ARIA roles, contrast ratios, reduced motion, and screen-reader labels. | `Local Frontend` |
+| [`gsap-core-choreography`](./skills/gsap-core-choreography/SKILL.md) | Build GPU-composited GSAP entrance, stagger, and state transitions using `transform` and `opacity` only, with proper cleanup and reduced-motion fallbacks. | `Local Frontend` |
+| [`gsap-scrolltrigger-patterns`](./skills/gsap-scrolltrigger-patterns/SKILL.md) | Implement reliable ScrollTrigger pinning, scrubbed reveals, and responsive teardown without scroll-jank or mobile viewport jumps. | `Local Frontend` |
+| [`gsap-react-motion`](./skills/gsap-react-motion/SKILL.md) | Integrate GSAP safely inside React 19 and Next.js App Router client components with `useGSAP` / `gsap.context`, SSR hydration safety, and StrictMode cleanup. | `Local Frontend` |
+| [`gsap-timeline-builder`](./skills/gsap-timeline-builder/SKILL.md) | Compose multi-phase interactive demos and seekable animations with named GSAP timeline labels, relative offsets, and deterministic scrubbing. | `Local Frontend` |
+| [`animation-performance-review`](./skills/animation-performance-review/SKILL.md) | Audit CSS/JS animations for layout thrashing, paint storms, excessive `will-change` memory bloat, and INP/CLS regressions. | `Local Frontend` |
+| [`nextjs-app-router-patterns`](./skills/nextjs-app-router-patterns/SKILL.md) | Apply clean Next.js App Router conventions: RSC data fetching, ISR revalidation, metadata/hreflang hygiene, streaming boundaries, and minimal client bundles. | `Local Frontend` |
+| [`react-server-components`](./skills/react-server-components/SKILL.md) | Audit client/server module boundaries, eliminate accidental server-only imports in client bundles, and remove waterfalls with parallel Promise.all fetching. | `Local Frontend` |
+| [`css-layout-architecture`](./skills/css-layout-architecture/SKILL.md) | Build resilient CSS Grid, subgrid, sticky-header data tables, and container-query layouts that never break under long text or CJK/German translations. | `Local Frontend` |
+| [`responsive-design-audit`](./skills/responsive-design-audit/SKILL.md) | Systematically test and fix mobile (375px), tablet (768px), laptop (1280px), and desktop (1440px) breakpoints for tap targets, overflow, and fold density. | `Local Frontend` |
+| [`design-tokens-extractor`](./skills/design-tokens-extractor/SKILL.md) | Identify repeated UI patterns across pages, extract minimal composable primitives, and document shared color/type/spacing tokens in DESIGN.md. | `Local Frontend` |
+| [`landing-page-conversion-ui`](./skills/landing-page-conversion-ui/SKILL.md) | Structure high-converting developer product and tool pages: concrete above-the-fold proof, live pricing/curl snippet, honest comparison table, and clear CTA. | `Local Frontend` |
 
-```bash
-cd skills/reapi
+### Software Engineering & Data (18)
 
-# Check live prices across 134+ models (no key required)
-python3 scripts/reapi.py prices --grep claude
+| Skill | Summary | Interface |
+| --- | --- | --- |
+| [`systematic-debugging`](./skills/systematic-debugging/SKILL.md) | Diagnose production and test failures by reproducing first, isolating one variable at a time, reading actual code/logs over comments, and adding a regression test. | `Local Repo` |
+| [`test-driven-development`](./skills/test-driven-development/SKILL.md) | Write minimal failing unit/integration tests for contracts and edge cases first, implement the cleanest passing code, and verify zero regressions. | `Local Repo` |
+| [`verification-before-completion`](./skills/verification-before-completion/SKILL.md) | Enforce strict pre-done verification: run exact typecheck, unit tests, lint, and live HTTP/UI checks after the final edit before claiming any task complete. | `Local Repo` |
+| [`spec-driven-development`](./skills/spec-driven-development/SKILL.md) | Write crisp technical specifications (goals, non-goals, data contracts, failure modes, and acceptance tests) before writing multi-file features. | `Local Repo` |
+| [`implementation-plan-writer`](./skills/implementation-plan-writer/SKILL.md) | Convert an approved spec or user goal into an ordered, low-risk sequence of atomic implementation steps with per-step verification commands. | `Local Repo` |
+| [`api-contract-designer`](./skills/api-contract-designer/SKILL.md) | Design clean, consistent HTTP APIs, pagination, error envelopes, idempotency headers, rate-limit headers, and OpenAPI 3.1 specs. | `Local Repo` |
+| [`graphql-schema-architect`](./skills/graphql-schema-architect/SKILL.md) | Design clean GraphQL schemas with Relay connections, typed union error payloads, DataLoader N+1 prevention, and query depth/cost limits. | `Local Repo` |
+| [`sql-query-optimizer`](./skills/sql-query-optimizer/SKILL.md) | Diagnose slow Postgres/MySQL queries with `EXPLAIN (ANALYZE, BUFFERS)`, design composite B-tree/partial indexes, and eliminate sequential scans and lock contention. | `Local / DB` |
+| [`postgres-migration-safety`](./skills/postgres-migration-safety/SKILL.md) | Review SQL migrations for table-locking hazards (`ACCESS EXCLUSIVE`), unsafe `NOT NULL` backfills, missing `CONCURRENTLY`, and rollback safety. | `Local / DB` |
+| [`git-commit-craft`](./skills/git-commit-craft/SKILL.md) | Inspect staged/unstaged diffs, split unrelated edits into atomic commits, write clear Conventional Commit messages explaining 'why', and guard against accidental secrets. | `Local Git` |
+| [`pr-review-and-summary`](./skills/pr-review-and-summary/SKILL.md) | Perform high-signal PR code reviews focused on correctness, security, data races, and API contracts, or draft concise reviewer-friendly PR descriptions. | `Local Git` |
+| [`release-readiness-audit`](./skills/release-readiness-audit/SKILL.md) | Run a structured pre-launch checklist across env vars, DB migrations, SEO/robots/headers, error monitoring, rate limits, and rollback plan. | `Local Repo` |
+| [`branch-finish-checklist`](./skills/branch-finish-checklist/SKILL.md) | Verify clean working tree, rebase/merge readiness, test suite parity, and worktree hygiene before integrating a feature branch. | `Local Git` |
+| [`safe-code-refactoring`](./skills/safe-code-refactoring/SKILL.md) | Refactor complex functions and modules incrementally with characterization tests, strict scope boundaries, and zero silent behavioral regressions. | `Local Repo` |
+| [`codebase-documenter`](./skills/codebase-documenter/SKILL.md) | Write accurate API docs, architecture guides, and runbooks derived strictly from actual source code and live outputs rather than stale comments. | `Local Repo` |
+| [`excalidraw-architecture-diagrams`](./skills/excalidraw-architecture-diagrams/SKILL.md) | Generate clean, valid `.excalidraw` JSON system architecture and workflow diagrams with balanced spacing, legible typography, and arrow bindings. | `Local File` |
+| [`mermaid-diagram-studio`](./skills/mermaid-diagram-studio/SKILL.md) | Author syntax-verified Mermaid flowcharts, sequence diagrams, state machines, and ERDs for GitHub READMEs, technical specs, and blog posts. | `Local Markdown` |
+| [`spreadsheet-and-chart-builder`](./skills/spreadsheet-and-chart-builder/SKILL.md) | Build formula-driven `.xlsx` cost models and publication-grade matplotlib/SVG comparison charts (e.g., live API pricing benchmarks from /model-prices.md). | `Local Python` |
 
-# Fetch live schema & pricing for any model slug (no key required)
-python3 scripts/reapi.py spec seedance-2-6
+### SEO, Content & Growth (16)
 
-# Call Claude Opus 5.6 via native /v1/messages
-python3 scripts/reapi.py messages --model claude-opus-5-6 --prompt "Audit this SQL query." --text-only
-
-# Call GPT-6.3 Astra via OpenAI-compatible /v1/chat/completions
-python3 scripts/reapi.py chat --model gpt-6.3-astra --prompt "Write a Go rate limiter." --text-only
-
-# Submit & poll an image, video, or music task
-python3 scripts/reapi.py submit images --wait --markdown \
-  --json '{"model":"nano-banana-3","prompt":"matte ceramic pour-over dripper","resolution":"2k","background":"transparent","output_format":"png"}'
-```
-
-## Model-Specific Repositories
-
-Looking for dedicated single-model repositories? Browse all model repos under [`github.com/reAPIAI`](https://github.com/reAPIAI) or inspect the live catalog at [`https://reapi.ai/llms.txt`](https://reapi.ai/llms.txt).
+| Skill | Summary | Interface |
+| --- | --- | --- |
+| [`reapi-humanizer-polish`](./skills/reapi-humanizer-polish/SKILL.md) | Rewrite stiff AI-sounding drafts into natural, direct human prose using the reAPI Humanizer endpoint (POST https://api.reapi.ai/v1/humanize) plus editorial de-cliché rules. | `POST /v1/humanize` |
+| [`reapi-ai-content-detector`](./skills/reapi-ai-content-detector/SKILL.md) | Score long-form copy for AI-generation probability via POST https://api.reapi.ai/v1/detect (ai-text-detector, $0.089/1,000 words) and flag overly formulaic sections. | `POST /v1/detect` |
+| [`reapi-longform-essay`](./skills/reapi-longform-essay/SKILL.md) | Generate structured long-form outlines and research drafts using ai-essay-writer on POST https://api.reapi.ai/v1/essay or Claude Fable 5.2 on /v1/messages. | `POST /v1/essay` |
+| [`ai-seo-geo-optimizer`](./skills/ai-seo-geo-optimizer/SKILL.md) | Audit pages for traditional search and AI answer engines (Google AIO, Bing Copilot, ChatGPT, Claude, Perplexity): SSR DOM visibility, robots/WAF, llms.txt, and structured data. | `Local Audit` |
+| [`programmatic-seo-architect`](./skills/programmatic-seo-architect/SKILL.md) | Design data-backed hub/spoke page architectures (pricing tables, model specs, tool directories) with genuine unique data per URL while preventing thin-content penalties. | `Local Architecture` |
+| [`comparison-article-writer`](./skills/comparison-article-writer/SKILL.md) | Write objective head-to-head technical comparisons (e.g., Model A vs Model B) grounded in live /model-prices.md rates, hands-on outputs, and honest scenario routing. | `GET /model-prices.md` |
+| [`alternatives-page-writer`](./skills/alternatives-page-writer/SKILL.md) | Build honest, high-converting `/alternatives/<vendor>` pages with verified pricing math, transparent feature trade-offs, and concrete migration code snippets. | `GET /model-prices.md` |
+| [`listicle-content-writer`](./skills/listicle-content-writer/SKILL.md) | Write verifiable 'Top / Best N' technical roundups with explicit ranking criteria, live pricing tables, and per-pick pros, cons, and best-fit workloads. | `GET /model-prices.md` |
+| [`editorial-copy-editing`](./skills/editorial-copy-editing/SKILL.md) | Tighten landing pages, docs, and blog drafts by cutting throat-clearing intros, passive voice, jargon bloat, and weak CTAs without losing technical precision. | `Local Edit` |
+| [`grammar-and-clarity-pass`](./skills/grammar-and-clarity-pass/SKILL.md) | Fix grammar, tense drift, inconsistent terminology, broken Markdown syntax, and mixed-language leaks across EN/ZH/JA/KO UI strings and documentation. | `Local Edit` |
+| [`markdown-editorial-layout`](./skills/markdown-editorial-layout/SKILL.md) | Format technical articles, READMEs, and MDX docs with clean heading hierarchy, scannable tables, syntax-tagged code fences, and zero CommonMark edge-case bugs. | `Local Edit` |
+| [`prd-product-spec`](./skills/prd-product-spec/SKILL.md) | Write concise 1–2 page Product Requirements Documents focused on user problem, measurable success metrics, scope cuts, edge cases, and launch criteria. | `Local Doc` |
+| [`lean-canvas-strategist`](./skills/lean-canvas-strategist/SKILL.md) | Map a product's problem, unfair advantage, pricing unit, acquisition channels, and kill-criteria assumptions with ruthless counterarguments. | `Local Doc` |
+| [`marketing-psychology-cro`](./skills/marketing-psychology-cro/SKILL.md) | Audit developer signup, pricing, and checkout funnels for cognitive friction, unanswered trust objections, and weak activation steps. | `Local Audit` |
+| [`launch-copy-and-positioning`](./skills/launch-copy-and-positioning/SKILL.md) | Draft authentic, channel-native launch posts for Hacker News (Show HN), X threads, Reddit technical communities, and Product Hunt with zero spammy fluff. | `Local Doc` |
+| [`meeting-notes-and-briefs`](./skills/meeting-notes-and-briefs/SKILL.md) | Turn raw transcripts (from MiniMax ASR 1.0 on api.reapi.ai) or rough call notes into crisp decisions, owned action items, open risks, and follow-up briefs. | `POST /v1/audio/transcriptions` |
 
 ## License
 

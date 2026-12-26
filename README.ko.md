@@ -1,33 +1,47 @@
-# reAPI Agent Skills (한국어)
+# reAPI Agent Skills (오픈소스 스킬 100종)
 
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [日本語](./README.ja.md) | 한국어
 
-**[`https://api.reapi.ai`](https://reapi.ai/ko)용 오픈소스 Agent Skills 15종** — 하나의 `REAPI_API_KEY`로 Claude Code, Cursor, Codex, Gemini CLI, Antigravity에서 **134개 이상의 라이브 모델**(Claude 5.6, GPT-6.x, Gemini, DeepSeek, 이미지, 비디오, Suno V6.1 음악, 음성 합성 및 인식)을 **공식 정가 대비 25%–65% 저렴하게** 호출할 수 있습니다.
+**[`https://api.reapi.ai`](https://reapi.ai/ko)용 MIT 오픈소스 Agent Skills 100종** — Claude Code, Cursor, Codex, Gemini CLI, Antigravity에서 하나의 `REAPI_API_KEY`로 134개 이상의 라이브 모델(LLM, 비디오, 이미지, Suno V6.1 음악, TTS, ASR)과 프론트엔드·엔지니어링·SEO 워크플로를 바로 사용할 수 있습니다.
 
-- **실시간 가격 비교 & 계산기**: [reapi.ai/ko/model-prices](https://reapi.ai/ko/model-prices) ([Markdown](https://reapi.ai/model-prices.md))
-- **Skills 디렉터리**: [reapi.ai/ko/skills](https://reapi.ai/ko/skills) · [reapi.ai/SKILL.md](https://reapi.ai/SKILL.md)
-- **게이트웨이 URL**: `https://api.reapi.ai` · **MCP 서버**: `https://api.reapi.ai/api/mcp`
-
-## 빠른 설치
+- **Skills 디렉터리**: [reapi.ai/skills](https://reapi.ai/skills) · [reapi.ai/SKILL.md](https://reapi.ai/SKILL.md)
+- **실시간 가격 비교**: [reapi.ai/ko/model-prices](https://reapi.ai/ko/model-prices)
 
 ```bash
-# npx skills (Claude Code / Cursor / Codex / Gemini CLI)
 npx skills add reAPIAI/reAPI-skills
-
-# Claude Code 플러그인
-/plugin marketplace add https://github.com/reAPIAI/reAPI-skills.git
-/plugin install reapi-skills
 ```
 
-[reapi.ai/settings/apikeys](https://reapi.ai/settings/apikeys)에서 API 키를 발급받아 `export REAPI_API_KEY="rk_live_xxx"`로 설정하세요.
+### Core Gateway & CLI（3）
 
-## 포함된 스킬 (15개)
+[`reapi`](./skills/reapi/SKILL.md) · [`reapi-mcp-setup`](./skills/reapi-mcp-setup/SKILL.md) · [`reapi-batch-runner`](./skills/reapi-batch-runner/SKILL.md)
 
-- **코어**: [`reapi`](./skills/reapi/SKILL.md) (통합 게이트웨이 + Python CLI)
-- **LLM**: [`reapi-claude-router`](./skills/reapi-claude-router/SKILL.md) · [`reapi-llm-arena`](./skills/reapi-llm-arena/SKILL.md) · [`reapi-prompt-cost-audit`](./skills/reapi-prompt-cost-audit/SKILL.md)
-- **비디오**: [`reapi-video-gen`](./skills/reapi-video-gen/SKILL.md) · [`reapi-product-spin-video`](./skills/reapi-product-spin-video/SKILL.md) · [`reapi-video-upscaler`](./skills/reapi-video-upscaler/SKILL.md) · [`reapi-video-bg-remover`](./skills/reapi-video-bg-remover/SKILL.md)
-- **이미지**: [`reapi-image-gen`](./skills/reapi-image-gen/SKILL.md) · [`reapi-web-assets`](./skills/reapi-web-assets/SKILL.md) · [`reapi-ecommerce-packshot`](./skills/reapi-ecommerce-packshot/SKILL.md) · [`reapi-photo-restore`](./skills/reapi-photo-restore/SKILL.md)
-- **오디오·음악**: [`reapi-suno-music`](./skills/reapi-suno-music/SKILL.md) · [`reapi-voiceover-tts`](./skills/reapi-voiceover-tts/SKILL.md) · [`reapi-audio-stems-asr`](./skills/reapi-audio-stems-asr/SKILL.md)
+### LLM & AI Engineering（15）
+
+[`reapi-claude-router`](./skills/reapi-claude-router/SKILL.md) · [`reapi-llm-arena`](./skills/reapi-llm-arena/SKILL.md) · [`reapi-prompt-cost-audit`](./skills/reapi-prompt-cost-audit/SKILL.md) · [`gemini-api-workflows`](./skills/gemini-api-workflows/SKILL.md) · [`openai-responses-migration`](./skills/openai-responses-migration/SKILL.md) · [`prompt-caching-optimizer`](./skills/prompt-caching-optimizer/SKILL.md) · [`structured-output-schemas`](./skills/structured-output-schemas/SKILL.md) · [`agentic-eval-harness`](./skills/agentic-eval-harness/SKILL.md) · [`rag-hybrid-search`](./skills/rag-hybrid-search/SKILL.md) · [`langchain-architecture`](./skills/langchain-architecture/SKILL.md) · [`vector-index-tuning`](./skills/vector-index-tuning/SKILL.md) · [`claude-md-architect`](./skills/claude-md-architect/SKILL.md) · [`claude-automation-audit`](./skills/claude-automation-audit/SKILL.md) · [`mcp-server-builder`](./skills/mcp-server-builder/SKILL.md) · [`multi-agent-orchestration`](./skills/multi-agent-orchestration/SKILL.md)
+
+### Video & Motion（14）
+
+[`reapi-video-gen`](./skills/reapi-video-gen/SKILL.md) · [`reapi-product-spin-video`](./skills/reapi-product-spin-video/SKILL.md) · [`reapi-video-upscaler`](./skills/reapi-video-upscaler/SKILL.md) · [`reapi-video-bg-remover`](./skills/reapi-video-bg-remover/SKILL.md) · [`video-storyboard-director`](./skills/video-storyboard-director/SKILL.md) · [`short-form-video-scripts`](./skills/short-form-video-scripts/SKILL.md) · [`captions-and-subtitles`](./skills/captions-and-subtitles/SKILL.md) · [`html-video-production`](./skills/html-video-production/SKILL.md) · [`manim-math-animator`](./skills/manim-math-animator/SKILL.md) · [`video-motion-transfer`](./skills/video-motion-transfer/SKILL.md) · [`glitch-title-motion`](./skills/glitch-title-motion/SKILL.md) · [`cinematic-light-leak`](./skills/cinematic-light-leak/SKILL.md) · [`product-demo-video`](./skills/product-demo-video/SKILL.md) · [`social-ad-video-remaker`](./skills/social-ad-video-remaker/SKILL.md)
+
+### Image & Visual Design（12）
+
+[`reapi-image-gen`](./skills/reapi-image-gen/SKILL.md) · [`reapi-web-assets`](./skills/reapi-web-assets/SKILL.md) · [`reapi-ecommerce-packshot`](./skills/reapi-ecommerce-packshot/SKILL.md) · [`reapi-photo-restore`](./skills/reapi-photo-restore/SKILL.md) · [`imagemagick-batch-ops`](./skills/imagemagick-batch-ops/SKILL.md) · [`og-card-generator`](./skills/og-card-generator/SKILL.md) · [`brand-kit-visuals`](./skills/brand-kit-visuals/SKILL.md) · [`ui-mockup-prototyper`](./skills/ui-mockup-prototyper/SKILL.md) · [`icon-and-svg-curator`](./skills/icon-and-svg-curator/SKILL.md) · [`isometric-diagram-art`](./skills/isometric-diagram-art/SKILL.md) · [`thumbnail-ctr-studio`](./skills/thumbnail-ctr-studio/SKILL.md) · [`photo-color-grading`](./skills/photo-color-grading/SKILL.md)
+
+### Audio & Music（8）
+
+[`reapi-suno-music`](./skills/reapi-suno-music/SKILL.md) · [`reapi-voiceover-tts`](./skills/reapi-voiceover-tts/SKILL.md) · [`reapi-audio-stems-asr`](./skills/reapi-audio-stems-asr/SKILL.md) · [`music-prompt-architect`](./skills/music-prompt-architect/SKILL.md) · [`podcast-post-production`](./skills/podcast-post-production/SKILL.md) · [`video-bgm-scoring`](./skills/video-bgm-scoring/SKILL.md) · [`multilingual-dubbing-prep`](./skills/multilingual-dubbing-prep/SKILL.md) · [`voice-cleanup-pipeline`](./skills/voice-cleanup-pipeline/SKILL.md)
+
+### Frontend, UI & Motion Dev（14）
+
+[`tailwind-design-system`](./skills/tailwind-design-system/SKILL.md) · [`design-engineering-polish`](./skills/design-engineering-polish/SKILL.md) · [`accessibility-wcag-audit`](./skills/accessibility-wcag-audit/SKILL.md) · [`gsap-core-choreography`](./skills/gsap-core-choreography/SKILL.md) · [`gsap-scrolltrigger-patterns`](./skills/gsap-scrolltrigger-patterns/SKILL.md) · [`gsap-react-motion`](./skills/gsap-react-motion/SKILL.md) · [`gsap-timeline-builder`](./skills/gsap-timeline-builder/SKILL.md) · [`animation-performance-review`](./skills/animation-performance-review/SKILL.md) · [`nextjs-app-router-patterns`](./skills/nextjs-app-router-patterns/SKILL.md) · [`react-server-components`](./skills/react-server-components/SKILL.md) · [`css-layout-architecture`](./skills/css-layout-architecture/SKILL.md) · [`responsive-design-audit`](./skills/responsive-design-audit/SKILL.md) · [`design-tokens-extractor`](./skills/design-tokens-extractor/SKILL.md) · [`landing-page-conversion-ui`](./skills/landing-page-conversion-ui/SKILL.md)
+
+### Software Engineering & Data（18）
+
+[`systematic-debugging`](./skills/systematic-debugging/SKILL.md) · [`test-driven-development`](./skills/test-driven-development/SKILL.md) · [`verification-before-completion`](./skills/verification-before-completion/SKILL.md) · [`spec-driven-development`](./skills/spec-driven-development/SKILL.md) · [`implementation-plan-writer`](./skills/implementation-plan-writer/SKILL.md) · [`api-contract-designer`](./skills/api-contract-designer/SKILL.md) · [`graphql-schema-architect`](./skills/graphql-schema-architect/SKILL.md) · [`sql-query-optimizer`](./skills/sql-query-optimizer/SKILL.md) · [`postgres-migration-safety`](./skills/postgres-migration-safety/SKILL.md) · [`git-commit-craft`](./skills/git-commit-craft/SKILL.md) · [`pr-review-and-summary`](./skills/pr-review-and-summary/SKILL.md) · [`release-readiness-audit`](./skills/release-readiness-audit/SKILL.md) · [`branch-finish-checklist`](./skills/branch-finish-checklist/SKILL.md) · [`safe-code-refactoring`](./skills/safe-code-refactoring/SKILL.md) · [`codebase-documenter`](./skills/codebase-documenter/SKILL.md) · [`excalidraw-architecture-diagrams`](./skills/excalidraw-architecture-diagrams/SKILL.md) · [`mermaid-diagram-studio`](./skills/mermaid-diagram-studio/SKILL.md) · [`spreadsheet-and-chart-builder`](./skills/spreadsheet-and-chart-builder/SKILL.md)
+
+### SEO, Content & Growth（16）
+
+[`reapi-humanizer-polish`](./skills/reapi-humanizer-polish/SKILL.md) · [`reapi-ai-content-detector`](./skills/reapi-ai-content-detector/SKILL.md) · [`reapi-longform-essay`](./skills/reapi-longform-essay/SKILL.md) · [`ai-seo-geo-optimizer`](./skills/ai-seo-geo-optimizer/SKILL.md) · [`programmatic-seo-architect`](./skills/programmatic-seo-architect/SKILL.md) · [`comparison-article-writer`](./skills/comparison-article-writer/SKILL.md) · [`alternatives-page-writer`](./skills/alternatives-page-writer/SKILL.md) · [`listicle-content-writer`](./skills/listicle-content-writer/SKILL.md) · [`editorial-copy-editing`](./skills/editorial-copy-editing/SKILL.md) · [`grammar-and-clarity-pass`](./skills/grammar-and-clarity-pass/SKILL.md) · [`markdown-editorial-layout`](./skills/markdown-editorial-layout/SKILL.md) · [`prd-product-spec`](./skills/prd-product-spec/SKILL.md) · [`lean-canvas-strategist`](./skills/lean-canvas-strategist/SKILL.md) · [`marketing-psychology-cro`](./skills/marketing-psychology-cro/SKILL.md) · [`launch-copy-and-positioning`](./skills/launch-copy-and-positioning/SKILL.md) · [`meeting-notes-and-briefs`](./skills/meeting-notes-and-briefs/SKILL.md)
 
 ## 라이선스
 
